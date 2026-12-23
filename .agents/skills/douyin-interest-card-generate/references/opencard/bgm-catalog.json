@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "usage": "普通兴趣卡使用 Feed 的 BgMusicUrl，由宿主播放。默认优先按当前卡片内容生产 BGM：先读 bgm-pe.md 编译 PE，再调音乐工具（prompt=PE，is_instrumental=true，必传 name 短中文曲名，lyrics 留空，prompt 不写无人声）；只有用户明确要求使用曲库/默认音乐/不生成，或生产失败重试后仍不可用时才读本曲库。曲库按卡片主题/情绪与曲目 summary、tags 语义匹配并把 url 原样写入；tags 只表达风格、情绪、乐器、场景，不要用「背景音乐」「BGM」等品类词（整库都是循环 BGM，品类词不能区分曲目）。曲库全部条目均可作为循环背景音乐。生成重试失败且未匹配到合适曲目时，使用曲库任一条；禁止省略字段或写空字符串。 SAR 游戏仅在初始化的 Feed Schema 要求 HTTPS 地址且缺少合规地址时使用曲库临时兜底。正式游戏 BGM 按 references/sar/sargame.md 登记到游戏素材清单，由试玩和落地页分别加载并循环播放。联合构建会清空 Feed 的 BgMusicUrl 并关闭 Feed 自动播放。",
+  "tracks": [
+    {
+      "id": "01",
+      "url": "https://p9-dy.byteimg.com/obj/592c0008939ecf3a46bc",
+      "summary": "轻快活泼的木琴纯音乐",
+      "tags": [
+        "轻快",
+        "童趣",
+        "木琴",
+        "俏皮",
+        "轻松生活"
+      ]
+    },
+    {
+      "id": "02",
+      "url": "https://p9-dy.byteimg.com/obj/5e530005055a255e5ea5",
+      "summary": "节奏轻快的电子纯音乐",
+      "tags": [
+        "电子乐",
+        "动感",
+        "现代感",
+        "科技感",
+        "快节奏",
+        "短视频",
+        "科技",
+        "Vlog"
+      ]
+    },
+    {
+      "id": "03",
+      "url": "https://p9-dy.byteimg.com/obj/29c900003a7a40ce7d6a",
+      "summary": "动感时尚的电子流行纯音乐",
+      "tags": [
+        "电子流行",
+        "欢快",
+        "动感",
+        "时尚",
+        "现代",
+        "短视频",
+        "广告"
+      ]
+    },
+    {
+      "id": "04",
+      "url": "https://p9-dy.byteimg.com/obj/7b6600067dbdca6227c0",
+      "summary": "明快电子片头/转场音",
+      "tags": [
+        "电子",
+        "节奏",
+        "现代",
+        "轻快",
+        "片头",
+        "转场",
+        "提示音"
+      ]
+    },
+    {
+      "id": "05",
+      "url": "https://p9-dy.byteimg.com/obj/7bcd0005d354f4fb6a8e",
+      "summary": "极简快节奏提示音效",
+      "tags": [
+        "提示音",
+        "电子",
+        "极简",
+        "功能性",
+        "节奏感"
+      ]
+    },
+    {
+      "id": "06",
+      "url": "https://p9-dy.byteimg.com/obj/7e8500040da0f32998fa",
+      "summary": "轻松明快的吉他纯音乐",
+      "tags": [
+        "纯音乐",
+        "清新",
+        "吉他",
+        "明快",
+        "轻松生活"
+      ]
+    },
+    {
+      "id": "07",
+      "url": "https://p9-dy.byteimg.com/obj/7e910003c4819b41823b",
+      "summary": "8-bit 像素风游戏音乐",
+      "tags": [
+        "复古",
+        "电子",
+        "像素风",
+        "游戏音乐",
+        "欢快",
+        "动感",
+        "游戏"
+      ]
+    },
+    {
+      "id": "08",
+      "url": "https://p9-dy.byteimg.com/obj/80c70005010886d25419",
+      "summary": "轻松欢快的律动纯音乐",
+      "tags": [
+        "欢快",
+        "活泼",
+        "电子",
+        "律动",
+        "俏皮",
+        "短视频",
+        "Vlog"
+      ]
+    },
+    {
+      "id": "09",
+      "url": "https://p9-dy.byteimg.com/obj/90c2000156ca8a30604a",
+      "summary": "现代广告风配乐",
+      "tags": [
+        "节奏",
+        "动感",
+        "电子",
+        "广告",
+        "短视频"
+      ]
+    },
+    {
+      "id": "10",
+      "url": "https://p9-dy.byteimg.com/obj/ies-music/1650710681948171.mp3",
+      "summary": "欢快动感电子纯音乐",
+      "tags": [
+        "纯音乐",
+        "轻快",
+        "动感",
+        "电子",
+        "转场",
+        "短视频",
+        "Vlog"
+      ]
+    },
+    {
+      "id": "11",
+      "url": "https://p9-dy.byteimg.com/obj/504d0002111f008cd9e7",
+      "summary": "拟声音效",
+      "tags": [
+        "拟音",
+        "音效",
+        "功能性"
+      ]
+    },
+    {
+      "id": "12",
+      "url": "https://p9-dy.byteimg.com/obj/5fbe0005a1e1fb311605",
+      "summary": "短视频/Vlog/广告向纯音乐 BGM",
+      "tags": [
+        "短视频",
+        "Vlog",
+        "广告",
+        "纯音乐"
+      ]
+    },
+    {
+      "id": "13",
+      "url": "https://p9-dy.byteimg.com/obj/531c0000c3e01667e447",
+      "summary": "纯音乐/音效类素材",
+      "tags": [
+        "纯音乐",
+        "音效"
+      ]
+    },
+    {
+      "id": "14",
+      "url": "https://p9-dy.byteimg.com/obj/29c900002a6879286861",
+      "summary": "短视频/Vlog/广告向纯音乐 BGM",
+      "tags": [
+        "短视频",
+        "Vlog",
+        "广告",
+        "纯音乐"
+      ]
+    },
+    {
+      "id": "15",
+      "url": "https://p9-dy.byteimg.com/obj/724100057313869a4fe6",
+      "summary": "转场/提示音",
+      "tags": [
+        "转场",
+        "提示音",
+        "音效"
+      ]
+    },
+    {
+      "id": "16",
+      "url": "https://p9-dy.byteimg.com/obj/61aa000630a9e98d1fea",
+      "summary": "短视频/Vlog/广告向纯音乐 BGM",
+      "tags": [
+        "短视频",
+        "Vlog",
+        "广告",
+        "纯音乐"
+      ]
+    },
+    {
+      "id": "17",
+      "url": "https://p9-dy.byteimg.com/obj/f17f0006e9e688d17c6d",
+      "summary": "轻松生活感纯音乐",
+      "tags": [
+        "轻松",
+        "生活感",
+        "纯音乐",
+        "轻松生活"
+      ]
+    },
+    {
+      "id": "18",
+      "url": "https://p9-dy.byteimg.com/obj/1408d0000cee4d177255d",
+      "summary": "短视频/Vlog/广告向纯音乐 BGM",
+      "tags": [
+        "短视频",
+        "Vlog",
+        "广告",
+        "纯音乐"
+      ]
+    },
+    {
+      "id": "19",
+      "url": "https://p9-dy.byteimg.com/obj/140df000405a0bcbb6308",
+      "summary": "短视频/Vlog/广告向纯音乐 BGM",
+      "tags": [
+        "短视频",
+        "Vlog",
+        "广告",
+        "纯音乐"
+      ]
+    },
+    {
+      "id": "20",
+      "url": "https://p9-dy.byteimg.com/obj/85c90000a05bbd908086",
+      "summary": "转场/提示音",
+      "tags": [
+        "转场",
+        "提示音",
+        "音效"
+      ]
+    }
+  ]
+}

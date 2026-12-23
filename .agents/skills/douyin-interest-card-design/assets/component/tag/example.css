@@ -1,0 +1,150 @@
+.recipe-text { color: var(--text-primary); font-size: 14px; line-height: 20px; }
+
+.tag-list {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1vh 1.2vw;
+}
+
+.tag-item {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid transparent;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.tag-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tag-size-large .tag-item {
+  min-height: 5.4vh;
+  padding: 0 1.9vw;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.tag-size-large .tag-item.has-icon {
+  padding-left: 4px;
+}
+
+.tag-size-medium .tag-item {
+  min-height: 4.35vh;
+  padding: 0 1.4vw;
+  border-radius: 2px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.tag-size-medium .tag-item.has-icon {
+  padding-left: 3px;
+}
+
+.tag-size-small .tag-item {
+  min-height: 3.8vh;
+  padding: 0 1.2vw;
+  border-radius: 2px;
+  font-size: 9px;
+  line-height: 12px;
+}
+
+.tag-size-large .tag-icon,
+.tag-size-large .tag-arrow {
+  width: 14px;
+  height: 14px;
+}
+
+.tag-icon,
+.tag-arrow {
+  display: block;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+}
+
+.tag-size-small .tag-arrow {
+  width: 10px;
+  height: 10px;
+}
+
+.tag-icon {
+  margin-right: 4px;
+}
+
+.tag-arrow {
+  margin-left: 0.8vw;
+}
+
+.tag-filled-primary {
+  color: #fff;
+  background: #fe2c55;
+}
+
+.tag-filled-secondary {
+  color: #ff5f7d;
+  background: rgba(254, 44, 85, 0.16);
+}
+
+.tag-filled-tertiary {
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tag-outline-primary {
+  color: #ff5f7d;
+  border-color: rgba(254, 44, 85, 0.72);
+  background: rgba(254, 44, 85, 0.08);
+  font-weight: 400;
+}
+
+.tag-outline-secondary {
+  color: rgba(255, 255, 255, 0.66);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: transparent;
+  font-weight: 400;
+}
+
+.tag-outline-tertiary {
+  color: rgba(255, 255, 255, 0.52);
+  border-color: rgba(255, 255, 255, 0.14);
+  background: transparent;
+  font-weight: 400;
+}
+
+.tag-action-primary {
+  color: #fff;
+  background: #fe2c55;
+}
+
+.tag-action-secondary {
+  color: #ff5f7d;
+  background: rgba(254, 44, 85, 0.14);
+}
+
+.tag-action-tertiary {
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tag-press-mask {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.tag-item:not(.is-pressed) .tag-press-mask {
+  display: none;
+}

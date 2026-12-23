@@ -1,0 +1,83 @@
+# @open-dy/vibecoding-sdk-taro
+
+> API documentation for @open-dy/vibecoding-sdk-taro, covering runtime APIs, build configuration and component contracts.
+
+Start with the SDK overview, then follow the relevant API or module link. Import paths and types are documented on the linked pages.
+
+Companion libraries are separate project dependencies, imported from their own package names.
+
+## Documentation
+
+- [SDK overview](./sdk-api.md): Complete public entry points and documentation directory.
+- [API manifest](./sdk-api.json): Machine-readable signatures, parameters, return values and usage constraints.
+
+## APIs
+
+- [Svg](./sdk-api/components/svg/Svg.md): 展示 SVG 文件或 SVG 文本。Lynx 页面使用原生 svg，WebView 页面使用 Image。 Import: `@open-dy/vibecoding-sdk-taro/components/svg`.
+- [SvgProps](./sdk-api/components/svg/SvgProps.md): SVG 资源和显示样式。src 和 content 只传一个。 Import: `@open-dy/vibecoding-sdk-taro/components/svg`.
+- [createMicroappClient](./sdk-api/runtime/createMicroappClient.md): 创建普通小程序的网络入口；SDK 自动绑定项目 Taro 运行时。 Import: `@open-dy/vibecoding-sdk-taro/runtime`.
+- [CreateMicroappClientOptions](./sdk-api/runtime/CreateMicroappClientOptions.md): 配置普通小程序 Network 的平台渠道和真机预览上传环境。 Import: `@open-dy/vibecoding-sdk-taro/runtime`.
+- [prepareImageForUpload](./sdk-api/runtime/prepareImageForUpload.md): 显式预处理本地 JPEG，返回上传路径和诊断信息。 Import: `@open-dy/vibecoding-sdk-taro/runtime`.
+- [PreparedImageForUpload](./sdk-api/runtime/PreparedImageForUpload.md): 图片上传应使用的本地路径，以及可取得的压缩诊断信息。 Import: `@open-dy/vibecoding-sdk-taro/runtime`.
+- [MiniappOpenCard](./sdk-api/components/miniapp-open-card/MiniappOpenCard.md): 承载同一 OpenCard；SDK 选择环境版本并为空初始化参数提供对象，错误类型直接报错。 Import: `@open-dy/vibecoding-sdk-taro/components/miniapp-open-card`.
+- [MiniappOpenCardProps](./sdk-api/components/miniapp-open-card/MiniappOpenCardProps.md): 普通 Taro 宿主的内嵌卡属性；沿用 StandardProps，但不接受 children 或 envVersion。 Import: `@open-dy/vibecoding-sdk-taro/components/miniapp-open-card`.
+- [MiniappOpenCardErrorDetail](./sdk-api/components/miniapp-open-card/MiniappOpenCardErrorDetail.md): 内嵌卡加载错误的事件 detail；可选错误字段由平台提供。 Import: `@open-dy/vibecoding-sdk-taro/components/miniapp-open-card`.
+- [MiniappOpenCardEnvVersion](./sdk-api/components/miniapp-open-card/MiniappOpenCardEnvVersion.md): SDK 根据宿主环境选择的卡片版本；不是业务组件的可配置属性。 Import: `@open-dy/vibecoding-sdk-taro/components/miniapp-open-card`.
+- [BuildContext](./sdk-api/build/taro/BuildContext.md): Taro 构建阶段共享的编译上下文。 Import: `@open-dy/vibecoding-sdk-taro/build/taro`.
+- [CreateMicroappTaroConfigOptions](./sdk-api/build/taro/CreateMicroappTaroConfigOptions.md): 创建普通小程序 Taro 配置的选项。 Import: `@open-dy/vibecoding-sdk-taro/build/taro`.
+- [createMicroappTaroConfig](./sdk-api/build/taro/createMicroappTaroConfig.md): 创建普通小程序的 Taro/Vite 构建配置。 Import: `@open-dy/vibecoding-sdk-taro/build/taro`.
+- [createLynxMiniappTaroConfig](./sdk-api/build/taro/createLynxMiniappTaroConfig.md): 创建主应用使用普通 CSS 与 Taro 基础组件的 Lynx 工程配置；允许逐页 WebView。 Import: `@open-dy/vibecoding-sdk-taro/build/taro`.
+
+## UI modules
+
+- [accordion](./sdk-api/ui/accordion/index.md): API reference for the accordion module; Taro only.
+- [alert-dialog](./sdk-api/ui/alert-dialog/index.md): API reference for the alert-dialog module; Taro only.
+- [alert](./sdk-api/ui/alert/index.md): API reference for the alert module; Taro only.
+- [aspect-ratio](./sdk-api/ui/aspect-ratio/index.md): API reference for the aspect-ratio module; Taro only.
+- [avatar](./sdk-api/ui/avatar/index.md): API reference for the avatar module; Taro only.
+- [badge](./sdk-api/ui/badge/index.md): API reference for the badge module; Taro only.
+- [button-group](./sdk-api/ui/button-group/index.md): API reference for the button-group module; Taro only.
+- [button](./sdk-api/ui/button/index.md): API reference for the button module; Taro only.
+- [calendar](./sdk-api/ui/calendar/index.md): API reference for the calendar module; Taro only.
+- [card](./sdk-api/ui/card/index.md): API reference for the card module; Taro only.
+- [carousel](./sdk-api/ui/carousel/index.md): API reference for the carousel module; Taro only.
+- [checkbox](./sdk-api/ui/checkbox/index.md): API reference for the checkbox module; Taro only.
+- [collapsible](./sdk-api/ui/collapsible/index.md): API reference for the collapsible module; Taro only.
+- [combobox](./sdk-api/ui/combobox/index.md): API reference for the combobox module; Taro only.
+- [dialog](./sdk-api/ui/dialog/index.md): API reference for the dialog module; Taro only.
+- [drawer](./sdk-api/ui/drawer/index.md): API reference for the drawer module; Taro only.
+- [dropdown-menu](./sdk-api/ui/dropdown-menu/index.md): API reference for the dropdown-menu module; Taro only.
+- [empty](./sdk-api/ui/empty/index.md): API reference for the empty module; Taro only.
+- [field](./sdk-api/ui/field/index.md): API reference for the field module; Taro only.
+- [helpers](./sdk-api/ui/helpers/index.md): API reference for the helpers module; Taro only.
+- [input-group](./sdk-api/ui/input-group/index.md): API reference for the input-group module; Taro only.
+- [input-otp](./sdk-api/ui/input-otp/index.md): API reference for the input-otp module; Taro only.
+- [input](./sdk-api/ui/input/index.md): API reference for the input module; Taro only.
+- [item](./sdk-api/ui/item/index.md): API reference for the item module; Taro only.
+- [label](./sdk-api/ui/label/index.md): API reference for the label module; Taro only.
+- [menubar](./sdk-api/ui/menubar/index.md): API reference for the menubar module; Taro only.
+- [navigation-menu](./sdk-api/ui/navigation-menu/index.md): API reference for the navigation-menu module; Taro only.
+- [pagination](./sdk-api/ui/pagination/index.md): API reference for the pagination module; Taro only.
+- [popover](./sdk-api/ui/popover/index.md): API reference for the popover module; Taro only.
+- [portal](./sdk-api/ui/portal/index.md): API reference for the portal module; Taro only.
+- [progress](./sdk-api/ui/progress/index.md): API reference for the progress module; Taro only.
+- [radio-group](./sdk-api/ui/radio-group/index.md): API reference for the radio-group module; Taro only.
+- [resizable](./sdk-api/ui/resizable/index.md): API reference for the resizable module; Taro only.
+- [scroll-area](./sdk-api/ui/scroll-area/index.md): API reference for the scroll-area module; Taro only.
+- [select](./sdk-api/ui/select/index.md): API reference for the select module; Taro only.
+- [separator](./sdk-api/ui/separator/index.md): API reference for the separator module; Taro only.
+- [sheet](./sdk-api/ui/sheet/index.md): API reference for the sheet module; Taro only.
+- [skeleton](./sdk-api/ui/skeleton/index.md): API reference for the skeleton module; Taro only.
+- [slider](./sdk-api/ui/slider/index.md): API reference for the slider module; Taro only.
+- [sonner](./sdk-api/ui/sonner/index.md): API reference for the sonner module; Taro only.
+- [spinner](./sdk-api/ui/spinner/index.md): API reference for the spinner module; Taro only.
+- [switch](./sdk-api/ui/switch/index.md): API reference for the switch module; Taro only.
+- [table](./sdk-api/ui/table/index.md): API reference for the table module; Taro only.
+- [tabs](./sdk-api/ui/tabs/index.md): API reference for the tabs module; Taro only.
+- [textarea](./sdk-api/ui/textarea/index.md): API reference for the textarea module; Taro only.
+- [toggle-group](./sdk-api/ui/toggle-group/index.md): API reference for the toggle-group module; Taro only.
+- [toggle](./sdk-api/ui/toggle/index.md): API reference for the toggle module; Taro only.
+
+## Companion libraries
+
+- [@open-dy/lucide-taro](./sdk-api/libraries/lucide-taro.md): Taro 图标组件、属性、Provider 和 TabBar PNG 工具；独立依赖，OpenCard 不使用。

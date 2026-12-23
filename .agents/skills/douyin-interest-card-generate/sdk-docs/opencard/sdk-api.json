@@ -1,0 +1,1021 @@
+{
+  "schemaVersion": 2,
+  "generatedBy": "packages/sdk-tooling/src/reference/skill-reference.ts",
+  "entryPoints": [
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard",
+      "description": "根入口：类型与聚合导出。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/runtime",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/runtime/opencard",
+      "description": "SDK 公开 API。",
+      "docPath": "sdk-api/runtime/opencard/index.md"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/interest-card/runtime/opencard",
+      "description": "兴趣卡 OpenCard 适配器，复用 runtime/opencard 入口。",
+      "docPath": "sdk-api/runtime/opencard/index.md"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/taro",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/components",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/cli",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/babel",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/build/opencard",
+      "description": "SDK 公开 API。",
+      "docPath": "sdk-api/build/opencard/index.md"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/sar-card",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/sar-card/style.css",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/sar-card/wasm",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/build/sar-wasm",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/build/sar-card",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/build/sar-card/init",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/build/taro-toolchain",
+      "description": "公开导出入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/build/plugins/app-config.cjs",
+      "description": "构建插件入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/types/opencard",
+      "description": "平台类型声明入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/eslint/opencard",
+      "description": "场景化 ESLint 配置入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/eslint/lint-lynx-css",
+      "description": "场景化 ESLint 配置入口。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/reference/*",
+      "description": "已生成的机器可读或 Markdown 参考文档。"
+    },
+    {
+      "exportPath": "@open-dy/vibecoding-sdk-opencard/tsconfig.opencard.json",
+      "description": "公开导出入口。"
+    }
+  ],
+  "apis": [
+    {
+      "id": "runtime/opencard.createOpenCardClient",
+      "name": "createOpenCardClient",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/runtime/opencard",
+      "source": "src/runtime/client.ts",
+      "docPath": "sdk-api/runtime/opencard/createOpenCardClient.md",
+      "summary": "创建 OpenCard 项目网络入口。每个方法的第一个参数都是当前 openCardTaro 实例，\nSDK 会按实例缓存底层 client，模板无需逐个转发 client 暴露的方法。",
+      "documentation": {
+        "summary": "创建 OpenCard 项目网络入口。每个方法的第一个参数都是当前 openCardTaro 实例，\nSDK 会按实例缓存底层 client，模板无需逐个转发 client 暴露的方法。",
+        "parameters": [
+          {
+            "name": "options",
+            "description": "渠道配置；服务域由 OpenCard 构建配置决定。"
+          }
+        ],
+        "returns": "Network 对象，包含 request(taro, option)、uploadFile(taro, option)、downloadFile(taro, option)。request 返回 Promise<OpenCardRequestSuccessResult<T>>；后两者沿用运行时上传、下载任务类型。",
+        "remarks": [
+          "封闭域调用 uploadFile 会在修改参数或发起上传前拒绝 Promise，并触发 fail、complete 回调；开放域保留上传能力。taro 必须来自当前卡片的 useCardTaro；不能用普通小程序 Taro 实例替代。业务优先复用模板 Network。"
+        ],
+        "examples": [
+          {
+            "language": "ts",
+            "code": "const Network = createOpenCardClient({ platformChannel: 'ext' })\nuseCardTaro((taro) => Network.request(taro, { url: '/api/products' }))"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "创建按当前 OpenCard Taro 实例复用的 Network。",
+        "when": "业务代码在 useCardTaro callback 中发起请求、上传或下载时。",
+        "avoid": "不要调用 root Taro、直接使用 callContainer 或跨实例复用 taro。",
+        "example": "const Network = createOpenCardClient({ platformChannel: 'ext' })"
+      },
+      "signature": "function createOpenCardClient(options?: CreateOpenCardClientOptions);",
+      "contract": {
+        "kind": "callable",
+        "signature": "(options?: CreateOpenCardClientOptions): { request: <T = any, D = any>(taro: openCardTaro, option: OpenCardRequestOption<T, D>) => Promise<OpenCardRequestSuccessResult<T>>; uploadFile: (taro: openCardTaro, option: Omit<OpenCardUploadFileOption, \"url\" | \"name\"> & { url?: string; name?: string; fileName?: string; }) => Promise<openCard.UploadFileSuccessCallbackResult>; downloadFile: (taro: openCardTaro, option: Omit<OpenCardDownloadFileOption, \"url\"> & { url?: string; }) => Promise<openCard.DownloadFileSuccessCallbackResult>; }",
+        "parameters": [
+          {
+            "name": "options",
+            "optional": true,
+            "type": "CreateOpenCardClientOptions",
+            "description": "渠道配置；服务域由 OpenCard 构建配置决定。",
+            "fields": [
+              {
+                "name": "simulatorTos",
+                "optional": true,
+                "type": "\"development\" | undefined",
+                "description": "开启编辑模拟器 Dev TOS 托管传输，关闭时沿用现有链路。"
+              },
+              {
+                "name": "relativeRequestReplay",
+                "optional": true,
+                "type": "{ idempotencyHeader: string; } | undefined",
+                "description": "相对请求的 mutation 回退需服务端按此请求头去重；仅非空字符串键允许重放，默认不重放。"
+              },
+              {
+                "name": "platformChannel",
+                "optional": true,
+                "type": "\"\" | \"ext\" | undefined",
+                "description": "平台渠道：空字符串为内场，ext 为外场；默认空字符串。"
+              }
+            ]
+          }
+        ],
+        "returns": {
+          "type": "{ request: <T = any, D = any>(taro: openCardTaro, option: OpenCardRequestOption<T, D>) => Promise<OpenCardRequestSuccessResult<T>>; uploadFile: (taro: openCardTaro, option: Omit<OpenCardUploadFileOption, \"url\" | \"name\"> & { url?: string; name?: string; fileName?: string; }) => Promise<openCard.UploadFileSuccessCallbackResult>; downloadFile: (taro: openCardTaro, option: Omit<OpenCardDownloadFileOption, \"url\"> & { url?: string; }) => Promise<openCard.DownloadFileSuccessCallbackResult>; }",
+          "fields": [
+            {
+              "name": "request",
+              "optional": false,
+              "type": "<T = any, D = any>(taro: openCardTaro, option: OpenCardRequestOption<T, D>) => Promise<OpenCardRequestSuccessResult<T>>",
+              "description": "发起请求并复用 SDK 管理的身份与当前应用服务配置。"
+            },
+            {
+              "name": "uploadFile",
+              "optional": false,
+              "type": "(taro: openCardTaro, option: Omit<OpenCardUploadFileOption, \"url\" | \"name\"> & { url?: string; name?: string; fileName?: string; }) => Promise<openCard.UploadFileSuccessCallbackResult>",
+              "description": "上传文件并返回平台上传结果。"
+            },
+            {
+              "name": "downloadFile",
+              "optional": false,
+              "type": "(taro: openCardTaro, option: Omit<OpenCardDownloadFileOption, \"url\"> & { url?: string; }) => Promise<openCard.DownloadFileSuccessCallbackResult>",
+              "description": "下载文件并返回平台下载结果。"
+            }
+          ]
+        },
+        "methods": [
+          {
+            "name": "request",
+            "description": "发起请求并复用 SDK 管理的身份与当前应用服务配置。",
+            "signature": "<T = any, D = any>(taro: openCardTaro, option: OpenCardRequestOption<T, D>): Promise<OpenCardRequestSuccessResult<T>>",
+            "parameters": [
+              {
+                "name": "taro",
+                "optional": false,
+                "type": "openCard.InstanceTaro",
+                "description": "当前 OpenCard 卡片提供的运行时实例。"
+              },
+              {
+                "name": "option",
+                "optional": false,
+                "type": "OpenCardRequestOption<T, D>",
+                "description": "请求、上传或下载的配置对象。",
+                "fields": [
+                  {
+                    "name": "url",
+                    "optional": false,
+                    "type": "string",
+                    "description": "请求地址。"
+                  },
+                  {
+                    "name": "data",
+                    "optional": true,
+                    "type": "D | undefined",
+                    "description": "请求负载。"
+                  },
+                  {
+                    "name": "header",
+                    "optional": true,
+                    "type": "Record<string, unknown> | undefined",
+                    "description": "请求头。"
+                  },
+                  {
+                    "name": "timeout",
+                    "optional": true,
+                    "type": "number | undefined",
+                    "description": "请求超时时间，单位为毫秒。"
+                  },
+                  {
+                    "name": "method",
+                    "optional": true,
+                    "type": "string | undefined",
+                    "description": "HTTP 请求方法。"
+                  },
+                  {
+                    "name": "dataType",
+                    "optional": true,
+                    "type": "string | undefined"
+                  },
+                  {
+                    "name": "responseType",
+                    "optional": true,
+                    "type": "string | undefined"
+                  },
+                  {
+                    "name": "success",
+                    "optional": true,
+                    "type": "((result: openCard.RequestSuccessCallbackResult<T>) => void) | undefined"
+                  },
+                  {
+                    "name": "fail",
+                    "optional": true,
+                    "type": "((result: openCard.CallbackResult) => void) | undefined"
+                  },
+                  {
+                    "name": "complete",
+                    "optional": true,
+                    "type": "((result: Partial<openCard.RequestSuccessCallbackResult<T>> & TaroGeneral.CallbackResult) => void) | undefined"
+                  }
+                ]
+              }
+            ],
+            "returns": {
+              "type": "Promise<OpenCardRequestSuccessResult<T>>",
+              "promise": true,
+              "resolvesTo": "OpenCardRequestSuccessResult<T>",
+              "fields": [
+                {
+                  "name": "errMsg",
+                  "optional": false,
+                  "type": "string",
+                  "description": "错误信息"
+                },
+                {
+                  "name": "data",
+                  "optional": false,
+                  "type": "T",
+                  "description": "服务端返回的数据。"
+                },
+                {
+                  "name": "header",
+                  "optional": false,
+                  "type": "Record<string, unknown>",
+                  "description": "服务端返回的响应头。"
+                },
+                {
+                  "name": "statusCode",
+                  "optional": false,
+                  "type": "number",
+                  "description": "HTTP 状态码。"
+                },
+                {
+                  "name": "cookies",
+                  "optional": true,
+                  "type": "string[] | undefined",
+                  "description": "服务端返回的 Cookie 列表。"
+                },
+                {
+                  "name": "body",
+                  "optional": true,
+                  "type": "string | T | undefined",
+                  "description": "服务端返回的原始响应体。"
+                },
+                {
+                  "name": "headers",
+                  "optional": true,
+                  "type": "Record<string, unknown> | undefined",
+                  "description": "服务端返回的响应头集合。"
+                }
+              ]
+            }
+          },
+          {
+            "name": "uploadFile",
+            "description": "上传文件并返回平台上传结果。",
+            "signature": "(taro: openCardTaro, option: Omit<OpenCardUploadFileOption, \"url\" | \"name\"> & { url?: string; name?: string; fileName?: string; }): Promise<openCard.UploadFileSuccessCallbackResult>",
+            "parameters": [
+              {
+                "name": "taro",
+                "optional": false,
+                "type": "openCard.InstanceTaro",
+                "description": "当前 OpenCard 卡片提供的运行时实例。"
+              },
+              {
+                "name": "option",
+                "optional": false,
+                "type": "Omit<openCard.UploadFileOption, \"url\" | \"name\"> & { url?: string; name?: string; fileName?: string; }",
+                "description": "请求、上传或下载的配置对象。",
+                "fields": [
+                  {
+                    "name": "filePath",
+                    "optional": false,
+                    "type": "string",
+                    "description": "待处理的本地文件路径。"
+                  },
+                  {
+                    "name": "header",
+                    "optional": true,
+                    "type": "Record<string, unknown> | undefined",
+                    "description": "请求头。"
+                  },
+                  {
+                    "name": "formData",
+                    "optional": true,
+                    "type": "Record<string, unknown> | undefined"
+                  },
+                  {
+                    "name": "timeout",
+                    "optional": true,
+                    "type": "number | undefined",
+                    "description": "请求超时时间，单位为毫秒。"
+                  },
+                  {
+                    "name": "success",
+                    "optional": true,
+                    "type": "((result: openCard.UploadFileSuccessCallbackResult) => void) | undefined"
+                  },
+                  {
+                    "name": "fail",
+                    "optional": true,
+                    "type": "((result: openCard.CallbackResult) => void) | undefined"
+                  },
+                  {
+                    "name": "complete",
+                    "optional": true,
+                    "type": "((result: openCard.UploadFileSuccessCallbackResult | openCard.CallbackResult) => void) | undefined"
+                  },
+                  {
+                    "name": "url",
+                    "optional": true,
+                    "type": "string | undefined",
+                    "description": "请求地址。"
+                  },
+                  {
+                    "name": "name",
+                    "optional": true,
+                    "type": "string | undefined"
+                  },
+                  {
+                    "name": "fileName",
+                    "optional": true,
+                    "type": "string | undefined"
+                  }
+                ]
+              }
+            ],
+            "returns": {
+              "type": "Promise<openCard.UploadFileSuccessCallbackResult>",
+              "promise": true,
+              "resolvesTo": "openCard.UploadFileSuccessCallbackResult",
+              "fields": [
+                {
+                  "name": "errMsg",
+                  "optional": false,
+                  "type": "string",
+                  "description": "错误信息"
+                },
+                {
+                  "name": "data",
+                  "optional": false,
+                  "type": "string",
+                  "description": "服务端返回的数据。"
+                },
+                {
+                  "name": "statusCode",
+                  "optional": false,
+                  "type": "number",
+                  "description": "HTTP 状态码。"
+                }
+              ]
+            }
+          },
+          {
+            "name": "downloadFile",
+            "description": "下载文件并返回平台下载结果。",
+            "signature": "(taro: openCardTaro, option: Omit<OpenCardDownloadFileOption, \"url\"> & { url?: string; }): Promise<openCard.DownloadFileSuccessCallbackResult>",
+            "parameters": [
+              {
+                "name": "taro",
+                "optional": false,
+                "type": "openCard.InstanceTaro",
+                "description": "当前 OpenCard 卡片提供的运行时实例。"
+              },
+              {
+                "name": "option",
+                "optional": false,
+                "type": "Omit<openCard.DownloadFileOption, \"url\"> & { url?: string; }",
+                "description": "请求、上传或下载的配置对象。",
+                "fields": [
+                  {
+                    "name": "filePath",
+                    "optional": true,
+                    "type": "string | undefined",
+                    "description": "待处理的本地文件路径。"
+                  },
+                  {
+                    "name": "header",
+                    "optional": true,
+                    "type": "Record<string, unknown> | undefined",
+                    "description": "请求头。"
+                  },
+                  {
+                    "name": "timeout",
+                    "optional": true,
+                    "type": "number | undefined",
+                    "description": "请求超时时间，单位为毫秒。"
+                  },
+                  {
+                    "name": "success",
+                    "optional": true,
+                    "type": "((result: openCard.DownloadFileSuccessCallbackResult) => void) | undefined"
+                  },
+                  {
+                    "name": "fail",
+                    "optional": true,
+                    "type": "((result: openCard.CallbackResult) => void) | undefined"
+                  },
+                  {
+                    "name": "complete",
+                    "optional": true,
+                    "type": "((result: openCard.DownloadFileSuccessCallbackResult | openCard.CallbackResult) => void) | undefined"
+                  },
+                  {
+                    "name": "url",
+                    "optional": true,
+                    "type": "string | undefined",
+                    "description": "请求地址。"
+                  }
+                ]
+              }
+            ],
+            "returns": {
+              "type": "Promise<openCard.DownloadFileSuccessCallbackResult>",
+              "promise": true,
+              "resolvesTo": "openCard.DownloadFileSuccessCallbackResult",
+              "fields": [
+                {
+                  "name": "errMsg",
+                  "optional": false,
+                  "type": "string",
+                  "description": "错误信息"
+                },
+                {
+                  "name": "tempFilePath",
+                  "optional": false,
+                  "type": "string",
+                  "description": "下载后生成的临时文件路径。"
+                },
+                {
+                  "name": "filePath",
+                  "optional": true,
+                  "type": "string | undefined",
+                  "description": "本地文件路径。"
+                },
+                {
+                  "name": "statusCode",
+                  "optional": false,
+                  "type": "number",
+                  "description": "HTTP 状态码。"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "runtime/opencard.CreateOpenCardClientOptions",
+      "name": "CreateOpenCardClientOptions",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/runtime/opencard",
+      "source": "src/runtime/client.ts",
+      "docPath": "sdk-api/runtime/opencard/CreateOpenCardClientOptions.md",
+      "summary": "OpenCard 网络工厂配置；字段继承 OpenCardRuntimeOptions。",
+      "documentation": {
+        "summary": "OpenCard 网络工厂配置；字段继承 OpenCardRuntimeOptions。",
+        "examples": [
+          {
+            "language": "ts",
+            "code": "const options = { platformChannel: 'ext' as const }"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "配置 OpenCard Network 的渠道和服务域。",
+        "when": "OpenCard 工程创建网络入口并需要选择外场时。",
+        "avoid": "不要把普通小程序 Taro 实例传给 OpenCard client，也不要手动拼接身份头。",
+        "example": "{ platformChannel: 'ext' }"
+      },
+      "signature": "export interface CreateOpenCardClientOptions extends OpenCardRuntimeOptions {\n    simulatorTos?: 'development';\n    relativeRequestReplay?: {\n        idempotencyHeader: string;\n    };\n}",
+      "contract": {
+        "kind": "type",
+        "type": "CreateOpenCardClientOptions",
+        "fields": [
+          {
+            "name": "simulatorTos",
+            "optional": true,
+            "type": "\"development\" | undefined",
+            "description": "开启编辑模拟器 Dev TOS 托管传输，关闭时沿用现有链路。"
+          },
+          {
+            "name": "relativeRequestReplay",
+            "optional": true,
+            "type": "{ idempotencyHeader: string; } | undefined",
+            "description": "相对请求的 mutation 回退需服务端按此请求头去重；仅非空字符串键允许重放，默认不重放。"
+          },
+          {
+            "name": "platformChannel",
+            "optional": true,
+            "type": "\"\" | \"ext\" | undefined",
+            "description": "平台渠道：空字符串为内场，ext 为外场；默认空字符串。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "runtime/opencard.OpenCardRuntimeOptions",
+      "name": "OpenCardRuntimeOptions",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/runtime/opencard",
+      "source": "src/runtime/runtime-options.ts",
+      "docPath": "sdk-api/runtime/opencard/OpenCardRuntimeOptions.md",
+      "summary": "描述 OpenCard 网络的渠道配置；封闭域标识由构建阶段注入。",
+      "documentation": {
+        "summary": "描述 OpenCard 网络的渠道配置；封闭域标识由构建阶段注入。",
+        "examples": [
+          {
+            "language": "ts",
+            "code": "const options = { platformChannel: 'ext' as const }"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "配置 OpenCard 网络的平台渠道。",
+        "when": "需要给 OpenCard client 传递内场或外场渠道配置时。",
+        "avoid": "不要从业务请求参数覆盖渠道，也不要用此选项切换封闭域；封闭域由 OpenCard 构建配置决定。",
+        "example": "{ platformChannel: 'ext' }"
+      },
+      "signature": "export interface OpenCardRuntimeOptions {\n    platformChannel?: '' | 'ext';\n}",
+      "contract": {
+        "kind": "type",
+        "type": "OpenCardRuntimeOptions",
+        "fields": [
+          {
+            "name": "platformChannel",
+            "optional": true,
+            "type": "\"\" | \"ext\" | undefined",
+            "description": "平台渠道：空字符串为内场，ext 为外场；默认空字符串。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "runtime/opencard.navigateToMiniProgram",
+      "name": "navigateToMiniProgram",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/runtime/opencard",
+      "source": "src/runtime/navigate-to-mini-program.ts",
+      "docPath": "sdk-api/runtime/opencard/navigateToMiniProgram.md",
+      "summary": "Navigate to a mini program with envVersion resolved from the Card runtime.\nCallers must not provide envVersion; this wrapper always owns that value.",
+      "documentation": {
+        "summary": "Navigate to a mini program with envVersion resolved from the Card runtime.\nCallers must not provide envVersion; this wrapper always owns that value.",
+        "parameters": [
+          {
+            "name": "taro",
+            "description": "当前卡片 useCardTaro 提供的运行时实例。"
+          },
+          {
+            "name": "options",
+            "description": "目标页面及回调；省略 appId 时使用构建阶段注入的 APP_ID，见 NavigateToMiniProgramWithoutEnvVersion。"
+          }
+        ],
+        "returns": "原样返回 taro.navigateToMiniProgram 的调用结果。",
+        "remarks": [
+          "production 对应 current，development 对应 latest，preview 对应 preview；未知环境或 H5 无法读取环境时回落 current。即使 JavaScript 调用方传入 envVersion，也会被 SDK 计算出的值覆盖。\n当前工程的 AppID 由构建阶段注入，业务代码通常省略 appId，不从无关配置推导；明确跳转其他小程序时才显式传入已确认的目标 AppID。显式字符串（包括空字符串）原样转发，不替换为当前工程的 AppID。\n目标页面需要恢复卡片选择或状态时，将双方约定的参数写入 path query，动态值用 encodeURIComponent 编码；目标页读取、校验并为无效值提供默认值。SDK 原样转发 path，不自动推导参数，也不以 extraData 替代 path query；URL 不放登录凭证或其他敏感信息。"
+        ],
+        "examples": [
+          {
+            "language": "ts",
+            "code": "useCardTaro((taro) => navigateToMiniProgram(taro, { path }))"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "按当前 OpenCard 环境跳转到抖音小程序页面。",
+        "when": "目标是小程序页面且调用位置能取得 useCardTaro 实例时。",
+        "avoid": "不要把端内普通页面交给该 API，不要手动填写当前工程的 appId，不要使用 root Taro 或手动指定 envVersion。",
+        "example": "useCardTaro((taro) => navigateToMiniProgram(taro, { path }))"
+      },
+      "signature": "function navigateToMiniProgram(taro: openCardTaro, options?: NavigateToMiniProgramWithoutEnvVersion): ReturnType<openCardTaro[\"navigateToMiniProgram\"]>;",
+      "contract": {
+        "kind": "callable",
+        "signature": "(taro: openCardTaro, options?: NavigateToMiniProgramWithoutEnvVersion): ReturnType<openCardTaro[\"navigateToMiniProgram\"]>",
+        "parameters": [
+          {
+            "name": "taro",
+            "optional": false,
+            "type": "openCard.InstanceTaro",
+            "description": "当前卡片 useCardTaro 提供的运行时实例。"
+          },
+          {
+            "name": "options",
+            "optional": true,
+            "type": "NavigateToMiniProgramWithoutEnvVersion",
+            "description": "目标页面及回调；省略 appId 时使用构建阶段注入的 APP_ID，见 NavigateToMiniProgramWithoutEnvVersion。",
+            "fields": [
+              {
+                "name": "appId",
+                "optional": true,
+                "type": "string | undefined",
+                "description": "可选的目标小程序 AppID；省略时由构建阶段注入的 APP_ID 填充，显式字符串原样转发。"
+              }
+            ]
+          }
+        ],
+        "returns": {
+          "type": "Promise<TaroGeneral.CallbackResult>",
+          "promise": true,
+          "resolvesTo": "TaroGeneral.CallbackResult",
+          "fields": [
+            {
+              "name": "errMsg",
+              "optional": false,
+              "type": "string",
+              "description": "错误信息"
+            }
+          ]
+        },
+        "methods": []
+      }
+    },
+    {
+      "id": "runtime/opencard.NavigateToMiniProgramWithoutEnvVersion",
+      "name": "NavigateToMiniProgramWithoutEnvVersion",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/runtime/opencard",
+      "source": "src/runtime/navigate-to-mini-program.ts",
+      "docPath": "sdk-api/runtime/opencard/NavigateToMiniProgramWithoutEnvVersion.md",
+      "summary": "小程序跳转配置；类型始终跟随 OpenCard Taro 的官方参数，\n但由 SDK 根据当前卡片环境统一设置 envVersion。",
+      "documentation": {
+        "summary": "小程序跳转配置；类型始终跟随 OpenCard Taro 的官方参数，\n但由 SDK 根据当前卡片环境统一设置 envVersion。",
+        "examples": [
+          {
+            "language": "ts",
+            "code": "const options = { path: 'pages/index/index' }"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "描述不包含 envVersion 的小程序跳转参数。",
+        "when": "调用 navigateToMiniProgram 传入 path 或 extraData 时；appId 仅在明确跳转其他小程序时传入。",
+        "avoid": "不要填写 envVersion，也不要用它描述 openSchema 的抖音页面 schema；不要在业务运行时代码读取 process.env 或 import.meta.env 推导 AppID。",
+        "example": "{ path: 'pages/index/index' }"
+      },
+      "signature": "export type NavigateToMiniProgramWithoutEnvVersion = Omit<NavigateToMiniProgramOptions, 'envVersion' | 'appId'> & {\n    appId?: string;\n};",
+      "contract": {
+        "kind": "type",
+        "type": "NavigateToMiniProgramWithoutEnvVersion",
+        "fields": [
+          {
+            "name": "appId",
+            "optional": true,
+            "type": "string | undefined",
+            "description": "可选的目标小程序 AppID；省略时由构建阶段注入的 APP_ID 填充，显式字符串原样转发。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "runtime/opencard.OPEN_CARD_LANDING_PAGE_STATE_TTL_MS",
+      "name": "OPEN_CARD_LANDING_PAGE_STATE_TTL_MS",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/runtime/opencard",
+      "source": "src/runtime/landing-page-state.ts",
+      "docPath": "sdk-api/runtime/opencard/OPEN_CARD_LANDING_PAGE_STATE_TTL_MS.md",
+      "summary": "Feed 卡到同一 OpenCard 落地页的状态有效期，默认 30 分钟。",
+      "documentation": {
+        "summary": "Feed 卡到同一 OpenCard 落地页的状态有效期，默认 30 分钟。",
+        "returns": "状态有效时长（毫秒）。",
+        "examples": [
+          {
+            "language": "ts",
+            "code": "OPEN_CARD_LANDING_PAGE_STATE_TTL_MS"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "查询 OpenCard 落地页交接状态的默认有效时长。",
+        "when": "需要向用户说明 Feed 交接状态何时过期时。",
+        "avoid": "不要把该时长理解为持久化存储期限或敏感数据保留许可。",
+        "example": "OPEN_CARD_LANDING_PAGE_STATE_TTL_MS"
+      },
+      "signature": "OPEN_CARD_LANDING_PAGE_STATE_TTL_MS = 30 * 60 * 1000",
+      "contract": {
+        "kind": "type",
+        "type": "number",
+        "fields": []
+      }
+    },
+    {
+      "id": "runtime/opencard.navigateToMiniProgramWithOpenCardPageState",
+      "name": "navigateToMiniProgramWithOpenCardPageState",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/runtime/opencard",
+      "source": "src/runtime/landing-page-state.ts",
+      "docPath": "sdk-api/runtime/opencard/navigateToMiniProgramWithOpenCardPageState.md",
+      "summary": "在当前 OpenCard 的共享数据中写入有版本和时效的落地页状态，并在写入成功后跳转。",
+      "documentation": {
+        "summary": "在当前 OpenCard 的共享数据中写入有版本和时效的落地页状态，并在写入成功后跳转。",
+        "parameters": [
+          {
+            "name": "taro",
+            "description": "当前 Feed 卡 useCardTaro 提供的实例。"
+          },
+          {
+            "name": "options",
+            "description": "目标小程序页面参数；appId 默认使用当前工程 APP_ID。"
+          },
+          {
+            "name": "payload",
+            "description": "供同一 OpenCard 落地页恢复的非敏感交互状态。"
+          }
+        ],
+        "returns": "跳转 API 的结果；状态写入失败时抛出异常且不会跳转。",
+        "examples": [
+          {
+            "language": "ts",
+            "code": "navigateToMiniProgramWithOpenCardPageState(taro, { path: 'pages/index/index' }, { step: 2 })"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "将 Feed 卡的最小非敏感交互进度交接到兴趣卡落地页并跳转。",
+        "when": "用户明确要求在内嵌同一 OpenCard 后继续 Feed 卡中的交互状态时。",
+        "avoid": "不要传 token、OpenID、高敏用户画像或宿主需要读取的数据。",
+        "example": "navigateToMiniProgramWithOpenCardPageState(taro, { path: 'pages/index/index' }, { step: 2 })"
+      },
+      "signature": "function navigateToMiniProgramWithOpenCardPageState<T>(taro: openCardTaro, options: NavigateToMiniProgramWithoutEnvVersion, payload: T): ReturnType<openCardTaro['navigateToMiniProgram']>;",
+      "contract": {
+        "kind": "callable",
+        "signature": "<T>(taro: openCardTaro, options: NavigateToMiniProgramWithoutEnvVersion, payload: T): ReturnType<openCardTaro[\"navigateToMiniProgram\"]>",
+        "parameters": [
+          {
+            "name": "taro",
+            "optional": false,
+            "type": "openCard.InstanceTaro",
+            "description": "当前 Feed 卡 useCardTaro 提供的实例。"
+          },
+          {
+            "name": "options",
+            "optional": false,
+            "type": "NavigateToMiniProgramWithoutEnvVersion",
+            "description": "目标小程序页面参数；appId 默认使用当前工程 APP_ID。",
+            "fields": [
+              {
+                "name": "appId",
+                "optional": true,
+                "type": "string | undefined",
+                "description": "可选的目标小程序 AppID；省略时由构建阶段注入的 APP_ID 填充，显式字符串原样转发。"
+              }
+            ]
+          },
+          {
+            "name": "payload",
+            "optional": false,
+            "type": "T",
+            "description": "供同一 OpenCard 落地页恢复的非敏感交互状态。"
+          }
+        ],
+        "returns": {
+          "type": "Promise<TaroGeneral.CallbackResult>",
+          "promise": true,
+          "resolvesTo": "TaroGeneral.CallbackResult",
+          "fields": [
+            {
+              "name": "errMsg",
+              "optional": false,
+              "type": "string",
+              "description": "错误信息"
+            }
+          ]
+        },
+        "methods": []
+      }
+    },
+    {
+      "id": "runtime/opencard.getOpenCardLandingPageState",
+      "name": "getOpenCardLandingPageState",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/runtime/opencard",
+      "source": "src/runtime/landing-page-state.ts",
+      "docPath": "sdk-api/runtime/opencard/getOpenCardLandingPageState.md",
+      "summary": "从当前 OpenCard 实例读取并消费 Feed 卡交接的落地页状态；缺失、版本不匹配或超过默认有效期时返回 undefined。",
+      "documentation": {
+        "summary": "从当前 OpenCard 实例读取并消费 Feed 卡交接的落地页状态；缺失、版本不匹配或超过默认有效期时返回 undefined。",
+        "parameters": [
+          {
+            "name": "taro",
+            "description": "落地页 MiniappOpenCard 内部 useCardTaro 提供的实例。"
+          },
+          {
+            "name": "maxAgeMs",
+            "description": "状态最长有效期（毫秒），默认 30 分钟。"
+          }
+        ],
+        "returns": "经版本和时效校验的一次性非敏感业务状态；无有效状态时返回 undefined。",
+        "examples": [
+          {
+            "language": "ts",
+            "code": "const state = getOpenCardLandingPageState<{ step: number }>(taro)"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "在内嵌 OpenCard 内恢复 Feed 卡交接的一次性非敏感交互状态。",
+        "when": "目标卡页面需要恢复显式交接的进度，且通过卡内 useCardTaro 获得实例时。",
+        "avoid": "不要在主小程序宿主读取，也不要把空结果替换成伪造进度。",
+        "example": "const progress = getOpenCardLandingPageState(taro)"
+      },
+      "signature": "function getOpenCardLandingPageState<T = unknown>(taro: openCardTaro, maxAgeMs?): T | undefined;",
+      "contract": {
+        "kind": "callable",
+        "signature": "<T = unknown>(taro: openCardTaro, maxAgeMs?: number): T | undefined",
+        "parameters": [
+          {
+            "name": "taro",
+            "optional": false,
+            "type": "openCard.InstanceTaro",
+            "description": "落地页 MiniappOpenCard 内部 useCardTaro 提供的实例。"
+          },
+          {
+            "name": "maxAgeMs",
+            "optional": true,
+            "type": "number",
+            "description": "状态最长有效期（毫秒），默认 30 分钟。"
+          }
+        ],
+        "returns": {
+          "type": "T | undefined"
+        },
+        "methods": []
+      }
+    },
+    {
+      "id": "build/opencard.CreateOpenCardTaroConfigOptions",
+      "name": "CreateOpenCardTaroConfigOptions",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/build/opencard",
+      "source": "src/build/opencard.ts",
+      "docPath": "sdk-api/build/opencard/CreateOpenCardTaroConfigOptions.md",
+      "summary": "创建 OpenCard Taro 配置的选项。",
+      "documentation": {
+        "summary": "创建 OpenCard Taro 配置的选项。",
+        "parameters": [
+          {
+            "name": "projectRoot",
+            "description": "OpenCard 工程根目录。"
+          },
+          {
+            "name": "platformChannel",
+            "description": "平台渠道。"
+          },
+          {
+            "name": "viteErrorTargets",
+            "description": "Vite 错误上报目标。"
+          },
+          {
+            "name": "overrides",
+            "description": "配置覆盖项。"
+          }
+        ],
+        "examples": [
+          {
+            "language": "ts",
+            "code": "createOpenCardTaroConfig({ projectRoot: process.cwd() })"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "配置 OpenCard 的 Taro/Vite 构建入口。",
+        "when": "需要从 OpenCard 构建脚本创建卡片配置时。",
+        "avoid": "不要绕过 SDK 直接拼装 OpenCard 的代理和服务域配置。",
+        "example": "createOpenCardTaroConfig({ projectRoot: process.cwd() })"
+      },
+      "signature": "export interface CreateOpenCardTaroConfigOptions {\n    projectRoot: string;\n    platformChannel?: '' | 'ext';\n    viteErrorTargets?: string[];\n    overrides?: BuildOverrides;\n}",
+      "contract": {
+        "kind": "type",
+        "type": "CreateOpenCardTaroConfigOptions",
+        "fields": [
+          {
+            "name": "projectRoot",
+            "optional": false,
+            "type": "string",
+            "description": "OpenCard 工程根目录。"
+          },
+          {
+            "name": "platformChannel",
+            "optional": true,
+            "type": "\"\" | \"ext\" | undefined",
+            "description": "平台渠道。"
+          },
+          {
+            "name": "viteErrorTargets",
+            "optional": true,
+            "type": "string[] | undefined",
+            "description": "Vite 错误上报目标列表。"
+          },
+          {
+            "name": "overrides",
+            "optional": true,
+            "type": "BuildOverrides | undefined",
+            "description": "配置对象或配置变换函数。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "build/opencard.createOpenCardTaroConfig",
+      "name": "createOpenCardTaroConfig",
+      "importPath": "@open-dy/vibecoding-sdk-opencard/build/opencard",
+      "source": "src/build/opencard.ts",
+      "docPath": "sdk-api/build/opencard/createOpenCardTaroConfig.md",
+      "summary": "创建 OpenCard 的 Taro/Vite 构建配置。",
+      "documentation": {
+        "summary": "创建 OpenCard 的 Taro/Vite 构建配置。",
+        "parameters": [
+          {
+            "name": "options",
+            "description": "构建配置选项。"
+          }
+        ],
+        "returns": "Taro 配置工厂函数。",
+        "examples": [
+          {
+            "language": "ts",
+            "code": "createOpenCardTaroConfig({ projectRoot: process.cwd() })"
+          }
+        ]
+      },
+      "ai": {
+        "intent": "创建 OpenCard 的 Taro/Vite 构建配置。",
+        "when": "OpenCard 构建脚本需要加载 SDK 配置时。",
+        "avoid": "不要在业务页面调用该构建工厂，也不要绕过 SDK 修改服务域代理。",
+        "example": "createOpenCardTaroConfig({ projectRoot: process.cwd() })"
+      },
+      "signature": "function createOpenCardTaroConfig(options: CreateOpenCardTaroConfigOptions): UserConfigExport;",
+      "contract": {
+        "kind": "callable",
+        "signature": "(options: CreateOpenCardTaroConfigOptions): UserConfigExport",
+        "parameters": [
+          {
+            "name": "options",
+            "optional": false,
+            "type": "CreateOpenCardTaroConfigOptions",
+            "description": "构建配置选项。",
+            "fields": [
+              {
+                "name": "projectRoot",
+                "optional": false,
+                "type": "string",
+                "description": "OpenCard 工程根目录。"
+              },
+              {
+                "name": "platformChannel",
+                "optional": true,
+                "type": "\"\" | \"ext\" | undefined",
+                "description": "平台渠道。"
+              },
+              {
+                "name": "viteErrorTargets",
+                "optional": true,
+                "type": "string[] | undefined",
+                "description": "Vite 错误上报目标列表。"
+              },
+              {
+                "name": "overrides",
+                "optional": true,
+                "type": "BuildOverrides | undefined",
+                "description": "配置对象或配置变换函数。"
+              }
+            ]
+          }
+        ],
+        "returns": {
+          "type": "UserConfigExport"
+        },
+        "methods": []
+      }
+    }
+  ]
+}

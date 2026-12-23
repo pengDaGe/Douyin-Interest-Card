@@ -1,0 +1,114 @@
+.recipe-text { color: var(--text-primary); font-size: 14px; line-height: 20px; }
+
+.timeline-list {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  padding-left: 6.8vw;
+}
+
+.timeline-item + .timeline-item {
+  margin-top: 4.1vh;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 10px;
+  bottom: -5.1vh;
+  left: 4px;
+  display: block;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.timeline-item.is-last .timeline-line {
+  display: none;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #fff;
+  border-radius: 999px;
+  background: rgba(7, 16, 24, 0.86);
+}
+
+.timeline-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.timeline-copy .timeline-title {
+  margin: 0;
+  overflow: visible;
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.timeline-copy .timeline-description {
+  display: block;
+  margin: 1.2vh 0 0;
+  overflow: visible;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.timeline-thumb {
+  display: block;
+  width: 18.7vw;
+  height: 18.7vw;
+  flex: 0 0 auto;
+  margin-left: 3.2vw;
+  overflow: hidden;
+  border-radius: 8px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.timeline-media .timeline-copy .timeline-description {
+  white-space: normal;
+}
+
+.timeline-media .timeline-item {
+  align-items: center;
+  min-height: 18.7vw;
+}
+
+.timeline-media .timeline-item + .timeline-item {
+  margin-top: 4.1vh;
+}
+
+.timeline-media .timeline-line {
+  top: 20px;
+  bottom: -5.2vh;
+}
+
+.timeline-media .timeline-marker {
+  top: 16px;
+}

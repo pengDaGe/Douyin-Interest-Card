@@ -1,0 +1,72 @@
+# 创建任务活动（createActivity）
+
+服务端通过 `@open-dy/ai_coding_sdk/openapi` 的 `createActivity` 调用该能力。
+
+## 能力信息
+
+- SDK：`@open-dy/ai_coding_sdk/openapi@1.0.27`
+- 方法：`createActivity`
+- 能力分类：互动数据
+- 授权类型：无需用户授权
+- 服务域：开放域
+- 能力 key：`dy.open.open.business.task_manage`
+- scope：`open.business.task_manage`
+- 凭证类型：`application_token`
+- 底层接口：`POST /dy_open_api/apps/v3/activity/create/`
+- 支持清单：[OpenAPI 使用规范](../../../common/openapi/external/guide.md#当前支持的-openapi-清单)
+
+## 使用前检查
+
+- 决定使用本接口后，必须在当前 AI Coding 会话中调用平台工具 `custom_component`，将 `{"capacity":{"capacity_key":"dy.open.open.business.task_manage","interface_path":"/dy_open_api/apps/v3/activity/create/","capacity_name":"创建任务活动"}}` 传给 `component`，仅用于在对话中展示选用的能力。项目服务端只接入对应 SDK。是否需要用户授权，以接口条目的「授权类型」为准。调用凭证按接口文档处理。
+- 确认应用已开通该能力 key 和 scope。
+- 开发环境通过 `CallOptions.delegateToken` 传入有效的应用侧调用凭证；云调用环境使用平台注入链路。
+
+## 调用签名
+
+```ts
+createActivity(body: CreateActivityRequest, options?: CallOptions): Promise<OpenAPIResponse<CreateActivityResponse>>
+```
+
+## 入参
+
+`end_time: number`, `create_business_task_info_list: Array<Record<string, unknown>>`, 其余字段按文档透传
+
+## 返回值
+
+`activity_id?: number`
+
+## 能力使用规则
+
+- 请求体字段较多。生成代码时复用 SDK 参数类型，并按官网文档透传完整字段。
+
+## 服务端调用示例
+
+```ts
+import {
+  createActivity,
+  type CreateActivityRequest,
+  type CallOptions,
+} from '@open-dy/ai_coding_sdk/openapi';
+
+export async function callCreateActivity(
+  body: CreateActivityRequest,
+  options?: CallOptions,
+) {
+  // 开发环境可通过 options.delegateToken 传入应用侧调用凭证。
+  try {
+    const result = await createActivity(
+      body,
+      options,
+    );
+    console.log('createActivity success', result);
+    return result;
+  } catch (error) {
+    console.error('createActivity fail', error);
+    throw error;
+  }
+}
+```
+
+## 验证
+
+调用成功时使用 `console.log` 输出 SDK 返回结果；调用失败时使用 `console.error` 输出完整错误。根据实际返回数据确认业务字段，并保留错误处理。

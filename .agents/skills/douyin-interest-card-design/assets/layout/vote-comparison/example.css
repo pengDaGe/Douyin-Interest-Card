@@ -1,0 +1,149 @@
+.recipe-text { color: var(--text-primary); font-size: 14px; line-height: 20px; }
+
+.widget-header {
+  margin-bottom: 0;
+}
+
+.vote-comparison-slot + .widget-footer {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+}
+
+.vote-comparison-slot {
+  justify-content: flex-start;
+}
+
+.vote-prompt {
+  flex: 0 0 auto;
+  margin: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13.984px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 19.982px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vote-comparison-center {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0;
+  align-items: center;
+}
+
+.comparison-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.comparison-size-capped .comparison-row {
+  width: 100%;
+  max-height: 58.088px;
+}
+
+.comparison-main {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comparison-size-capped .comparison-main {
+  flex: 0 0 auto;
+}
+
+.comparison-matchline {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  grid-template-columns: 1fr 9vh 1fr;
+}
+
+.comparison-size-capped .comparison-matchline {
+  grid-template-columns: 1fr 33.75px 1fr;
+}
+
+.comparison-party {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 3.26vh;
+}
+
+.comparison-size-capped .comparison-party {
+  gap: 12.225px;
+}
+
+.comparison-party-left {
+  justify-content: flex-start;
+}
+
+.comparison-party-right {
+  justify-content: flex-end;
+}
+
+.comparison-vs {
+  width: 9vh;
+  color: #fff;
+  font-size: 19.982px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 19.982px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.comparison-size-capped .comparison-vs {
+  width: 33.75px;
+  font-size: 20.363px;
+  line-height: 20.363px;
+}
+
+.comparison-meta {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12.99px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 12.99px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.comparison-size-capped .comparison-meta {
+  font-size: 13.238px;
+  line-height: 13.238px;
+}
+
+.comparison-avatar {
+  position: relative;
+  display: flex;
+  width: 11.96vh;
+  height: 11.96vh;
+  flex: 0 0 11.96vh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 0.5px solid rgba(255, 255, 255, 0.58);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.comparison-size-capped .comparison-avatar {
+  width: 44.85px;
+  height: 44.85px;
+  flex: 0 0 44.85px;
+}

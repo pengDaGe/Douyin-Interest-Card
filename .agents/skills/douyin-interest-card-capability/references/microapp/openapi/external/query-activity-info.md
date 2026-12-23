@@ -1,0 +1,68 @@
+# 查询任务活动信息（queryActivityInfo）
+
+服务端通过 `@open-dy/ai_coding_sdk/openapi` 的 `queryActivityInfo` 调用该能力。
+
+## 能力信息
+
+- SDK：`@open-dy/ai_coding_sdk/openapi@1.0.27`
+- 方法：`queryActivityInfo`
+- 能力分类：互动数据
+- 授权类型：无需用户授权
+- 服务域：开放域
+- 能力 key：`dy.open.open.business.task_manage`
+- scope：`open.business.task_manage`
+- 凭证类型：`application_token`
+- 底层接口：`POST /dy_open_api/apps/v3/activity/query_info/`
+- 支持清单：[OpenAPI 使用规范](../../../common/openapi/external/guide.md#当前支持的-openapi-清单)
+
+## 使用前检查
+
+- 决定使用本接口后，必须在当前 AI Coding 会话中调用平台工具 `custom_component`，将 `{"capacity":{"capacity_key":"dy.open.open.business.task_manage","interface_path":"/dy_open_api/apps/v3/activity/query_info/","capacity_name":"查询任务活动信息"}}` 传给 `component`，仅用于在对话中展示选用的能力。项目服务端只接入对应 SDK。是否需要用户授权，以接口条目的「授权类型」为准。调用凭证按接口文档处理。
+- 确认应用已开通该能力 key 和 scope。
+- 开发环境通过 `CallOptions.delegateToken` 传入有效的应用侧调用凭证；云调用环境使用平台注入链路。
+
+## 调用签名
+
+```ts
+queryActivityInfo(body: QueryActivityInfoRequest, options?: CallOptions): Promise<OpenAPIResponse<QueryActivityInfoResponse>>
+```
+
+## 入参
+
+`task_id_list: number[]`, `activity_id: number`
+
+## 返回值
+
+`business_task_info_list?: { task_id?, task_name?, start_time?, end_time? }[]`
+
+## 服务端调用示例
+
+```ts
+import {
+  queryActivityInfo,
+  type QueryActivityInfoRequest,
+  type CallOptions,
+} from '@open-dy/ai_coding_sdk/openapi';
+
+export async function callQueryActivityInfo(
+  body: QueryActivityInfoRequest,
+  options?: CallOptions,
+) {
+  // 开发环境可通过 options.delegateToken 传入应用侧调用凭证。
+  try {
+    const result = await queryActivityInfo(
+      body,
+      options,
+    );
+    console.log('queryActivityInfo success', result);
+    return result;
+  } catch (error) {
+    console.error('queryActivityInfo fail', error);
+    throw error;
+  }
+}
+```
+
+## 验证
+
+调用成功时使用 `console.log` 输出 SDK 返回结果；调用失败时使用 `console.error` 输出完整错误。根据实际返回数据确认业务字段，并保留错误处理。

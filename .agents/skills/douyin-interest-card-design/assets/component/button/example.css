@@ -1,0 +1,227 @@
+.recipe-text { color: var(--text-primary); font-size: 14px; line-height: 20px; }
+
+.button-row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5vh 2.4vw;
+}
+
+.dux-button {
+  position: relative;
+  display: flex;
+  max-width: 100%;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid transparent;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.button-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.button-size-large {
+  min-width: 140px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 2.2vh;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.button-size-medium {
+  min-width: 112px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 2.2vh;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.button-size-small {
+  min-width: 80px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 2.2vh;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.button-size-micro {
+  min-width: 68px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 2.2vh;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.button-capsule.button-size-micro {
+  height: 24px;
+  border-radius: 2.2vh;
+}
+
+.button-text {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fe2c55;
+  font-weight: 600;
+}
+
+.button-text.button-size-large {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.button-text.button-size-medium {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.button-text.button-size-small {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.button-text.button-size-micro {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.button-square.button-level-primary,
+.button-capsule.button-level-primary {
+  color: #fff;
+  background: #fe2c55;
+}
+
+.button-square.button-level-secondary {
+  color: #fe2c55;
+  background: rgba(254, 44, 85, 0.12);
+}
+
+.button-square.button-level-tertiary {
+  color: #161823;
+  background: rgba(22, 24, 35, 0.06);
+}
+
+.button-square.button-level-quaternary {
+  color: #161823;
+  border-color: rgba(22, 24, 35, 0.18);
+  background: transparent;
+}
+
+.button-capsule.button-level-secondary {
+  color: #161823;
+  background: rgba(22, 24, 35, 0.06);
+}
+
+.button-text.button-level-secondary,
+.button-text.button-level-tertiary,
+.button-text.button-level-quaternary {
+  color: rgba(254, 44, 85, 0.82);
+}
+
+.button-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.button-size-small .button-icon,
+.button-size-micro .button-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.button-icon.is-left {
+  margin-right: 6px;
+}
+
+.button-icon.is-right {
+  margin-left: 6px;
+}
+
+.button-size-small .button-icon.is-left,
+.button-size-micro .button-icon.is-left {
+  margin-right: 4px;
+}
+
+.button-size-small .button-icon.is-right,
+.button-size-micro .button-icon.is-right {
+  margin-left: 4px;
+}
+
+.button-icon-only {
+  min-width: 0;
+  width: 44px;
+  padding: 0;
+}
+
+.button-icon-only.button-size-medium {
+  width: 36px;
+}
+
+.button-press-mask {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.dux-button:not(.is-pressed) .button-press-mask {
+  display: none;
+}
+
+.dux-button.is-disabled {
+  opacity: 0.34;
+}
+
+.button-spinner {
+  display: none;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  opacity: 0.82;
+}
+
+.button-size-large .button-spinner,
+.button-size-medium .button-spinner {
+  width: 16px;
+  height: 16px;
+}
+
+.dux-button.is-loading .button-spinner {
+  display: block;
+  animation: button-spin 780ms linear infinite;
+}
+
+.dux-button.is-loading .button-icon.is-left {
+  display: none;
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

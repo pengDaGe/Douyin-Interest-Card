@@ -1,0 +1,708 @@
+.recipe-text { color: var(--text-primary); font-size: 14px; line-height: 20px; }
+
+.tarot-root {
+  --tarot-accent: #f5c86a;
+  --tarot-rose: #e56b8c;
+  --tarot-teal: #5fd5c5;
+  --tarot-ink: #11131f;
+  --tarot-card-w: 27vw;
+  --tarot-card-h: 42vh;
+  --tarot-art-size: 10vw;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.widget-root.tarot-light {
+  --tarot-card-back-image: var(--tarot-card-back-image-light);
+  --widget-bg: transparent;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: #221a2c;
+}
+
+.widget-root.tarot-dark {
+  --tarot-card-back-image: var(--tarot-card-back-image-dark);
+  --widget-bg: transparent;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.tarot-header-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.7vh;
+}
+
+.tarot-question {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  white-space: normal;
+}
+
+.tarot-light .tarot-question {
+  color: rgba(34, 26, 44, 0.58);
+}
+
+.widget-root.is-result .widget-header {
+  margin-bottom: 0;
+}
+
+.widget-root.is-result .tarot-question {
+  display: none;
+}
+
+.tarot-result-title {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.tarot-result-name,
+.tarot-result-orientation {
+  display: block;
+  min-width: 0;
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.tarot-result-name {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.tarot-result-orientation {
+  margin-top: 2px;
+  color: rgba(245, 200, 106, 0.72);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.tarot-light .tarot-result-name {
+  color: rgba(59, 47, 35, 0.9);
+}
+
+.tarot-light .tarot-result-orientation {
+  color: rgba(116, 80, 38, 0.7);
+}
+
+.tarot-stage {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1vh 0 1.8vh;
+}
+
+.tarot-spread {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-width: 0;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.tarot-spread.tarot-overall-picked {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarot-overall-spread {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  flex: 0 1 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.tarot-spread.tarot-count-3,
+.tarot-spread.tarot-layout-horizontal,
+.tarot-overall-spread.tarot-count-3,
+.tarot-overall-spread.tarot-layout-horizontal {
+  grid-template-columns: repeat(3, var(--tarot-card-w));
+}
+
+.tarot-spread.tarot-count-4.tarot-layout-grid,
+.tarot-overall-spread.tarot-count-4.tarot-layout-grid {
+  grid-template-columns: repeat(2, var(--tarot-card-w));
+}
+
+.tarot-spread.tarot-layout-cross,
+.tarot-overall-spread.tarot-layout-cross {
+  grid-template-columns: repeat(3, var(--tarot-card-w));
+  grid-template-rows: repeat(3, auto);
+}
+
+.tarot-spread.tarot-layout-arc,
+.tarot-overall-spread.tarot-layout-arc {
+  display: flex;
+  width: 100%;
+  max-width: 300px;
+  min-height: 17.5vh;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.tarot-spread.tarot-count-5.tarot-layout-arc {
+  --tarot-card-w: 19vw;
+  --tarot-card-h: 30vh;
+  gap: 0;
+}
+
+.tarot-spread.tarot-count-5.tarot-layout-arc .tarot-card-wrap {
+  margin-right: -8px;
+  margin-left: -8px;
+}
+
+.tarot-card-wrap {
+  position: relative;
+  display: flex;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+}
+
+.tarot-overall-hint {
+  display: flex;
+  grid-column-start: 1;
+  grid-column-end: -1;
+  justify-self: center;
+  max-width: 76vw;
+  margin-top: 16px;
+}
+
+.tarot-overall-hint-text {
+  color: rgba(245, 200, 106, 0.72);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.tarot-light .tarot-overall-hint-text {
+  color: rgba(116, 80, 38, 0.68);
+}
+
+.tarot-layout-cross .tarot-slot-1 {
+  grid-column-start: 2;
+  grid-column-end: 3;
+  grid-row-start: 1;
+  grid-row-end: 2;
+}
+
+.tarot-layout-cross .tarot-slot-2 {
+  grid-column-start: 1;
+  grid-column-end: 2;
+  grid-row-start: 2;
+  grid-row-end: 3;
+}
+
+.tarot-layout-cross .tarot-slot-3 {
+  grid-column-start: 2;
+  grid-column-end: 3;
+  grid-row-start: 2;
+  grid-row-end: 3;
+}
+
+.tarot-layout-cross .tarot-slot-4 {
+  grid-column-start: 3;
+  grid-column-end: 4;
+  grid-row-start: 2;
+  grid-row-end: 3;
+}
+
+.tarot-layout-cross .tarot-slot-5 {
+  grid-column-start: 2;
+  grid-column-end: 3;
+  grid-row-start: 3;
+  grid-row-end: 4;
+}
+
+.tarot-layout-arc .tarot-slot-1 {
+  transform: translateY(1.2vh) rotate(-6deg);
+}
+
+.tarot-layout-arc .tarot-slot-2 {
+  transform: translateY(-1vh) rotate(-3deg);
+}
+
+.tarot-layout-arc .tarot-slot-3 {
+  transform: translateY(-1.8vh);
+}
+
+.tarot-layout-arc .tarot-slot-4 {
+  transform: translateY(-1vh) rotate(3deg);
+}
+
+.tarot-layout-arc .tarot-slot-5 {
+  transform: translateY(1.2vh) rotate(6deg);
+}
+
+.tarot-card {
+  position: relative;
+  display: flex;
+  width: var(--tarot-card-w);
+  height: var(--tarot-card-h);
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(245, 200, 106, 0.58);
+  border-radius: 8px;
+  background-color: #11172a;
+  box-shadow: 0 1.6vh 4.4vh rgba(0, 0, 0, 0.28);
+  color: rgba(255, 255, 255, 0.92);
+  transition: width 240ms ease, height 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.tarot-light .tarot-card {
+  border-color: rgba(116, 80, 38, 0.35);
+  background-color: #f8efe2;
+  box-shadow: 0 1.2vh 3.4vh rgba(89, 66, 38, 0.18);
+}
+
+.tarot-card-inner,
+.tarot-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.tarot-card-inner {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 620ms cubic-bezier(0.18, 0.82, 0.22, 1);
+}
+
+.tarot-card-face {
+  overflow: hidden;
+  transition: opacity 300ms cubic-bezier(0.18, 0.82, 0.22, 1), transform 620ms cubic-bezier(0.18, 0.82, 0.22, 1);
+}
+
+.tarot-card-back {
+  z-index: 2;
+  opacity: 1;
+  transform: scaleX(1) scale(1);
+  background-color: inherit;
+  background-image: var(--tarot-card-back-image);
+  background-position: center;
+  background-size: cover;
+}
+
+.tarot-card-front {
+  z-index: 1;
+  opacity: 0;
+  transform: scaleX(0.16) scale(0.985);
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 14px;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(245, 200, 106, 0.18), transparent 42%),
+    #151b2f;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+}
+
+.tarot-light .tarot-card-front {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(194, 146, 67, 0.16), transparent 42%),
+    #fff8ec;
+  color: rgba(59, 47, 35, 0.88);
+}
+
+.tarot-picked {
+  --tarot-result-card-w: 28vh;
+  --tarot-result-card-h: 42vh;
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tarot-result-page {
+  display: flex;
+  min-width: 0;
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tarot-result-card-image {
+  display: flex;
+  flex: 0 1 auto;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.tarot-result-title + .tarot-result-card-image {
+  margin-top: 0;
+}
+
+.tarot-card-result {
+  width: var(--tarot-result-card-w);
+  max-width: 202px;
+  height: var(--tarot-result-card-h);
+  max-height: 303px;
+  border-color: rgba(95, 213, 197, 0.72);
+  box-shadow: 0 0 0 1px rgba(95, 213, 197, 0.2), 0 1.8vh 4.9vh rgba(0, 0, 0, 0.32);
+}
+
+.tarot-light .tarot-card-result {
+  box-shadow: 0 0 0 1px rgba(95, 213, 197, 0.18), 0 1.4vh 3.8vh rgba(89, 66, 38, 0.2);
+}
+
+.tarot-card-result.is-flipped .tarot-card-inner,
+.tarot-card.is-flipped .tarot-card-inner {
+  transform: scale(1);
+}
+
+.tarot-card-result.is-flipped.is-new-flip .tarot-card-inner,
+.tarot-card.is-flipped.is-new-flip .tarot-card-inner {
+  animation: tarot-card-flip-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.tarot-card-result.is-flipped .tarot-card-front,
+.tarot-card.is-flipped .tarot-card-front {
+  z-index: 2;
+  transform: scaleX(1) scale(1);
+  opacity: 1;
+}
+
+.tarot-card-result.is-flipped .tarot-card-back,
+.tarot-card.is-flipped .tarot-card-back {
+  z-index: 1;
+  transform: scaleX(0.16) scale(0.985);
+  opacity: 0;
+}
+
+.tarot-card-front.tarot-result-art {
+  background-color: #151b2f;
+  background-image:
+    radial-gradient(circle at 50% 36%, rgba(245, 200, 106, 0.3) 0 10%, transparent 11%),
+    radial-gradient(circle at 50% 36%, transparent 0 26%, rgba(245, 200, 106, 0.36) 27% 28%, transparent 29%),
+    linear-gradient(145deg, rgba(245, 200, 106, 0.22), transparent 38%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.06), transparent 54%);
+  background-position: center;
+  background-size: cover;
+}
+
+.tarot-light .tarot-card-front.tarot-result-art {
+  background-color: #fff8ec;
+  background-image:
+    radial-gradient(circle at 50% 36%, rgba(194, 146, 67, 0.28) 0 10%, transparent 11%),
+    radial-gradient(circle at 50% 36%, transparent 0 26%, rgba(194, 146, 67, 0.34) 27% 28%, transparent 29%),
+    linear-gradient(145deg, rgba(194, 146, 67, 0.2), transparent 38%),
+    linear-gradient(0deg, rgba(89, 66, 38, 0.06), transparent 54%);
+}
+
+.tarot-card-front.tarot-result-art.has-front-image {
+  background-image: var(--tarot-card-front-image);
+  background-position: center;
+  background-size: cover;
+}
+
+.tarot-card-front.tarot-result-art.has-front-image .tarot-front-orbit,
+.tarot-card-front.tarot-result-art.has-front-image .tarot-front-symbol {
+  display: none;
+  overflow: hidden;
+}
+
+.tarot-front-orbit {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(245, 200, 106, 0.38);
+  border-radius: 50% 50% 46% 46%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.tarot-front-symbol {
+  position: absolute;
+  inset: 24% 28% 30%;
+  border-radius: 50% 50% 44% 44%;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.72) 0 5%, transparent 6%),
+    linear-gradient(180deg, rgba(245, 200, 106, 0.82), rgba(229, 107, 140, 0.58));
+  box-shadow: 0 0 22px rgba(245, 200, 106, 0.2);
+}
+
+.tarot-light .tarot-front-orbit {
+  border-color: rgba(116, 80, 38, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(116, 80, 38, 0.08);
+}
+
+.tarot-light .tarot-front-symbol {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.8) 0 5%, transparent 6%),
+    linear-gradient(180deg, rgba(194, 146, 67, 0.72), rgba(229, 107, 140, 0.42));
+  box-shadow: 0 0 18px rgba(194, 146, 67, 0.16);
+}
+
+.tarot-result-reading {
+  width: 68vw;
+  max-width: 260px;
+  margin: 0;
+  flex: 0 1 auto;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.tarot-overall-panel {
+  display: flex;
+  width: 76vw;
+  max-width: 286px;
+  min-height: 0;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.tarot-overall-title {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tarot-overall-name {
+  min-width: 0;
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.tarot-overall-meta {
+  min-width: 0;
+  flex: 0 1 auto;
+  color: rgba(245, 200, 106, 0.72);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.tarot-overall-reading {
+  margin: 0;
+  flex: 0 1 auto;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.tarot-light .tarot-overall-name {
+  color: rgba(59, 47, 35, 0.9);
+}
+
+.tarot-light .tarot-overall-meta,
+.tarot-light .tarot-overall-reading {
+  color: rgba(59, 47, 35, 0.72);
+}
+
+.tarot-light .tarot-result-reading {
+  color: rgba(59, 47, 35, 0.72);
+}
+
+.tarot-redraw-button {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 32px;
+  border: 1px solid rgba(245, 200, 106, 0.42);
+  border-radius: 999px;
+  background: rgba(245, 200, 106, 0.14);
+  color: rgba(245, 200, 106, 0.92);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.tarot-redraw-text {
+  min-width: 0;
+  flex: 0 0 auto;
+  color: inherit;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.tarot-light .tarot-redraw-button {
+  border-color: rgba(116, 80, 38, 0.24);
+  background: rgba(116, 80, 38, 0.08);
+  color: rgba(116, 80, 38, 0.82);
+}
+
+.widget-root.option-count-3 .tarot-root {
+  --tarot-card-w: 27vw;
+  --tarot-card-h: 42vh;
+  --tarot-art-size: 10vw;
+}
+
+.widget-root.option-count-4 .tarot-root {
+  --tarot-card-w: 28vw;
+  --tarot-card-h: 40vh;
+  --tarot-art-size: 10vw;
+}
+
+.widget-root.option-count-4 .widget-header {
+  margin-bottom: 0;
+}
+
+.widget-root.option-count-4 .tarot-stage {
+  padding-bottom: 0;
+}
+
+.widget-root.option-count-5 .tarot-root {
+  --tarot-card-w: 18vw;
+  --tarot-card-h: 25vh;
+  --tarot-art-size: 7vw;
+}
+
+.widget-root.option-count-5 .widget-header {
+  margin-bottom: 0;
+}
+
+.widget-root.option-count-5 .tarot-stage {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.widget-root.option-count-5 .tarot-layout-cross {
+  gap: 16px;
+}
+
+.widget-root.is-overall-play.option-count-4:not(.is-overall-result) .tarot-root {
+  --tarot-card-w: 26vw;
+  --tarot-card-h: 31vh;
+}
+
+.widget-root.is-overall-play.option-count-4:not(.is-overall-result) .tarot-stage {
+  padding-top: 0;
+  padding-bottom: 0.6vh;
+}
+
+.widget-root.is-overall-play.option-count-4:not(.is-overall-result) .tarot-spread {
+  gap: 12px 18px;
+}
+
+.widget-root.is-overall-play.option-count-4:not(.is-overall-result) .tarot-overall-hint {
+  margin-top: 16px;
+}
+
+.widget-root.is-overall-result .tarot-stage {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.widget-root.is-overall-result .tarot-root {
+  --tarot-card-w: 18vw;
+  --tarot-card-h: 25vh;
+}
+
+.widget-root.is-overall-result.option-count-4 .tarot-root {
+  --tarot-card-w: 19vw;
+  --tarot-card-h: 23vh;
+  --tarot-overall-result-gap: 16px;
+}
+
+.widget-root.is-overall-result.option-count-4 .tarot-spread.tarot-overall-picked {
+  gap: var(--tarot-overall-result-gap);
+}
+
+.widget-root.is-overall-result.option-count-4 .tarot-overall-spread {
+  grid-template-columns: repeat(4, var(--tarot-card-w));
+  gap: 8px;
+}
+
+.widget-root.is-overall-result.option-count-4 .tarot-overall-panel {
+  max-width: 270px;
+  gap: var(--tarot-overall-result-gap);
+}
+
+.widget-root.is-overall-result.option-count-4 .tarot-overall-name {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.widget-root.is-overall-result.option-count-4 .tarot-overall-meta {
+  line-height: 13px;
+}
+
+.widget-root.is-overall-result.option-count-4 .tarot-overall-reading {
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.widget-root.is-overall-result.option-count-4 .tarot-redraw-button {
+  height: 28px;
+}
+
+.widget-root.is-overall-result.option-count-5 .tarot-root {
+  --tarot-card-w: 15vw;
+  --tarot-card-h: 21vh;
+}
+
+@keyframes tarot-card-flip-in {
+  0% {
+    opacity: 0.94;
+    transform: scale(0.985);
+  }
+  44% {
+    opacity: 1;
+    transform: scale(1.018);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

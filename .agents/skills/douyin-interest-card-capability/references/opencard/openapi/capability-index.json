@@ -1,0 +1,1988 @@
+{
+  "schema_version": 1,
+  "capabilities": [
+    {
+      "id": "censorImage",
+      "type": "openapi",
+      "name": "censorImage",
+      "summary_zh": "图片检测",
+      "search_terms_zh": [
+        "censorImage",
+        "图片检测",
+        "基础能力 / 内容安全",
+        "开放域",
+        "ma.openapi.pictureDetectV2",
+        "apps.cencor.image",
+        "none",
+        "POST",
+        "/api/apps/v1/censor/image/",
+        "app_id",
+        "image",
+        "HTTPS",
+        "URL",
+        "key",
+        "image_data",
+        "predicts",
+        "model_name",
+        "hit",
+        "log_id",
+        "ImageCensorParams",
+        "ImageCensorResponse"
+      ],
+      "domain": "基础能力 / 内容安全",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "apps.cencor.image",
+        "capability_key": "ma.openapi.pictureDetectV2",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "censorImage"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/api/apps/v1/censor/image/"
+      },
+      "detail": "censor-image.md",
+      "has_code_example": true
+    },
+    {
+      "id": "censorText",
+      "type": "openapi",
+      "name": "censorText",
+      "summary_zh": "文字检测",
+      "search_terms_zh": [
+        "censorText",
+        "文字检测",
+        "基础能力 / 内容安全",
+        "开放域",
+        "dy.open.ma.openapi.textDetectV2",
+        "apps.censor.text",
+        "none",
+        "POST",
+        "/api/apps/v1/censor/text/",
+        "app_id",
+        "content",
+        "data",
+        "code",
+        "data_id",
+        "msg",
+        "task_id",
+        "predicts",
+        "target",
+        "prob",
+        "hit",
+        "model_name",
+        "log_id",
+        "TextCensorParams",
+        "TextCensorResponse"
+      ],
+      "domain": "基础能力 / 内容安全",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "apps.censor.text",
+        "capability_key": "dy.open.ma.openapi.textDetectV2",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "censorText"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/api/apps/v1/censor/text/"
+      },
+      "detail": "censor-text.md",
+      "has_code_example": true
+    },
+    {
+      "id": "checkFans",
+      "type": "openapi",
+      "name": "checkFans",
+      "summary_zh": "获取用户是否关注某用户",
+      "search_terms_zh": [
+        "checkFans",
+        "获取用户是否关注某用户",
+        "关系",
+        "开放域",
+        "dy.open.user_social",
+        "fans.check",
+        "none",
+        "GET",
+        "/fans/check/",
+        "open_id",
+        "follower_open_id",
+        "is_follow",
+        "bool",
+        "FansCheckParams",
+        "FansCheckResponse"
+      ],
+      "domain": "关系",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "fans.check",
+        "capability_key": "dy.open.user_social",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "checkFans"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/fans/check/"
+      },
+      "detail": "check-fans.md",
+      "has_code_example": false
+    },
+    {
+      "id": "createActivity",
+      "type": "openapi",
+      "name": "createActivity",
+      "summary_zh": "创建任务活动",
+      "search_terms_zh": [
+        "createActivity",
+        "创建任务活动",
+        "互动数据",
+        "开放域",
+        "dy.open.open.business.task_manage",
+        "open.business.task_manage",
+        "none",
+        "POST",
+        "/dy_open_api/apps/v3/activity/create/",
+        "end_time",
+        "create_business_task_info_list",
+        "activity_id",
+        "body",
+        "CreateActivityRequest",
+        "CreateActivityResponse"
+      ],
+      "domain": "互动数据",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "open.business.task_manage",
+        "capability_key": "dy.open.open.business.task_manage",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "createActivity"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/apps/v3/activity/create/"
+      },
+      "detail": "create-activity.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getAffiliateId",
+      "type": "openapi",
+      "name": "getAffiliateId",
+      "summary_zh": "获取用户关联信息",
+      "search_terms_zh": [
+        "getAffiliateId",
+        "获取用户关联信息",
+        "账号",
+        "开放域",
+        "dy.open.account.data",
+        "open.account.data",
+        "none",
+        "GET",
+        "/api/apps/v1/auth/get_affiliate_id/",
+        "open_id",
+        "union_id",
+        "related_id_list",
+        "affiliate_id_list",
+        "GetRelatedIdRequest",
+        "GetRelatedIdResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "open.account.data",
+        "capability_key": "dy.open.account.data",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getAffiliateId"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/apps/v1/auth/get_affiliate_id/"
+      },
+      "detail": "get-affiliate-id.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getAIUserDataInfo",
+      "type": "openapi",
+      "name": "getAIUserDataInfo",
+      "summary_zh": "账号个人页数据",
+      "search_terms_zh": [
+        "getAIUserDataInfo",
+        "账号个人页数据",
+        "账号",
+        "封闭域",
+        "dy.open.aweme.dy.ai.user_data_info",
+        "aweme.dy.ai.user_data_info",
+        "none",
+        "POST",
+        "/dy_open_api/ai/user_data_info/",
+        "open_user_id",
+        "data",
+        "aweme_count",
+        "follower_count",
+        "following_count",
+        "favoriting_count",
+        "total_favorited",
+        "friend_count",
+        "user_base",
+        "total_play",
+        "total_like",
+        "total_comment",
+        "total_share",
+        "AIUserDataInfoParams",
+        "AIUserDataInfoResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "closed",
+        "scope": "aweme.dy.ai.user_data_info",
+        "capability_key": "dy.open.aweme.dy.ai.user_data_info",
+        "credential_type": "delegate_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getAIUserDataInfo"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/ai/user_data_info/"
+      },
+      "detail": "get-aiuser-data-info.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getAIUserItemList",
+      "type": "openapi",
+      "name": "getAIUserItemList",
+      "summary_zh": "获取用户的公开作品列表",
+      "search_terms_zh": [
+        "getAIUserItemList",
+        "获取用户的公开作品列表",
+        "账号",
+        "封闭域",
+        "dy.open.aweme.dy.ai.user_item_list",
+        "aweme.dy.ai.user_item_list",
+        "none",
+        "POST",
+        "/dy_open_api/ai/user_item_list/",
+        "open_user_id",
+        "cursor",
+        "count",
+        "data",
+        "total",
+        "has_more",
+        "video_list",
+        "create_time",
+        "digg_count",
+        "item_id",
+        "title",
+        "cover",
+        "author_icon",
+        "author_name",
+        "share_link",
+        "AIUserItemListParams",
+        "AIUserItemListResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "closed",
+        "scope": "aweme.dy.ai.user_item_list",
+        "capability_key": "dy.open.aweme.dy.ai.user_item_list",
+        "credential_type": "delegate_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getAIUserItemList"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/ai/user_item_list/"
+      },
+      "detail": "get-aiuser-item-list.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getAIUserProfile",
+      "type": "openapi",
+      "name": "getAIUserProfile",
+      "summary_zh": "账号公开资料",
+      "search_terms_zh": [
+        "getAIUserProfile",
+        "账号公开资料",
+        "账号",
+        "封闭域",
+        "dy.open.aweme.dy.ai.user_profile",
+        "aweme.dy.ai.user_profile",
+        "none",
+        "POST",
+        "/dy_open_api/ai/user_profile/",
+        "open_user_id",
+        "data",
+        "UserInfo",
+        "gender",
+        "nickname",
+        "avatar_url",
+        "signature",
+        "birthday",
+        "city",
+        "school_name",
+        "background_images",
+        "AIUserProfileParams",
+        "AIUserProfileResponse",
+        "性别",
+        "生日",
+        "出生日期",
+        "年龄"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "closed",
+        "scope": "aweme.dy.ai.user_profile",
+        "capability_key": "dy.open.aweme.dy.ai.user_profile",
+        "credential_type": "delegate_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getAIUserProfile"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/ai/user_profile/"
+      },
+      "detail": "get-aiuser-profile.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getFansFavourite",
+      "type": "openapi",
+      "name": "getFansFavourite",
+      "summary_zh": "获取用户粉丝画像",
+      "search_terms_zh": [
+        "getFansFavourite",
+        "获取用户粉丝画像",
+        "关系",
+        "开放域",
+        "dy.open.fans_statistics",
+        "data.external.fans_favourite",
+        "none",
+        "GET",
+        "/data/extern/fans/comment/",
+        "open_id",
+        "list",
+        "comment_id",
+        "text",
+        "digg_count",
+        "FansDataParams",
+        "FansFavouriteResponse"
+      ],
+      "domain": "关系",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "data.external.fans_favourite",
+        "capability_key": "dy.open.fans_statistics",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getFansFavourite"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/data/extern/fans/comment/"
+      },
+      "detail": "get-fans-favourite.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getFansProfile",
+      "type": "openapi",
+      "name": "getFansProfile",
+      "summary_zh": "获取用户粉丝画像",
+      "search_terms_zh": [
+        "getFansProfile",
+        "获取用户粉丝画像",
+        "关系",
+        "开放域",
+        "dy.open.fans_statistics",
+        "fans.data",
+        "none",
+        "GET",
+        "/fans/data/",
+        "open_id",
+        "gender_distributions",
+        "age_distributions",
+        "geographical_distributions",
+        "FansDataParams",
+        "FansProfileResponse"
+      ],
+      "domain": "关系",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "fans.data",
+        "capability_key": "dy.open.fans_statistics",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getFansProfile"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/fans/data/"
+      },
+      "detail": "get-fans-profile.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getFansSource",
+      "type": "openapi",
+      "name": "getFansSource",
+      "summary_zh": "获取用户粉丝画像",
+      "search_terms_zh": [
+        "getFansSource",
+        "获取用户粉丝画像",
+        "关系",
+        "开放域",
+        "dy.open.fans_statistics",
+        "data.external.fans_source",
+        "none",
+        "GET",
+        "/data/extern/fans/source/",
+        "open_id",
+        "fans_source",
+        "DistributionItem",
+        "item",
+        "value",
+        "FansDataParams",
+        "FansSourceResponse"
+      ],
+      "domain": "关系",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "data.external.fans_source",
+        "capability_key": "dy.open.fans_statistics",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getFansSource"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/data/extern/fans/source/"
+      },
+      "detail": "get-fans-source.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getFriendList",
+      "type": "openapi",
+      "name": "getFriendList",
+      "summary_zh": "获取用户互相关注列表",
+      "search_terms_zh": [
+        "getFriendList",
+        "获取用户互相关注列表",
+        "关系",
+        "开放域",
+        "dy.open.friend.list",
+        "friend.list",
+        "none",
+        "GET",
+        "/friend/list/",
+        "open_id",
+        "offset",
+        "count",
+        "list",
+        "nickname",
+        "avatar",
+        "has_more",
+        "bool",
+        "FriendListParams",
+        "FriendListResponse"
+      ],
+      "domain": "关系",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "friend.list",
+        "capability_key": "dy.open.friend.list",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getFriendList"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/friend/list/"
+      },
+      "detail": "get-friend-list.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getHighQualityText",
+      "type": "openapi",
+      "name": "getHighQualityText",
+      "summary_zh": "视频内容总结",
+      "search_terms_zh": [
+        "getHighQualityText",
+        "视频内容总结",
+        "视频图文 / 内容输出",
+        "开放域",
+        "dy.open.aweme.dy.item.high_quality_text",
+        "aweme.dy.item.high_quality_text",
+        "none",
+        "POST",
+        "/dy_open_api/item/get_high_quality_text/",
+        "item_id",
+        "data",
+        "high_quality_text",
+        "HighQualityTextParams",
+        "HighQualityTextResponse"
+      ],
+      "domain": "视频图文 / 内容输出",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "aweme.dy.item.high_quality_text",
+        "capability_key": "dy.open.aweme.dy.item.high_quality_text",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getHighQualityText"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/item/get_high_quality_text/"
+      },
+      "detail": "get-high-quality-text.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getHotList",
+      "type": "openapi",
+      "name": "getHotList",
+      "summary_zh": "抖音榜单",
+      "search_terms_zh": [
+        "getHotList",
+        "抖音榜单",
+        "评论 / 热点",
+        "开放域",
+        "dy.open.aweme.dy.hot_list",
+        "aweme.dy.hot_list",
+        "none",
+        "POST",
+        "/dy_open_api/hot_list/",
+        "cursor",
+        "count",
+        "type",
+        "data",
+        "BoardList",
+        "HotspotId",
+        "HotCore",
+        "Sentence",
+        "HotListParams",
+        "HotListResponse"
+      ],
+      "domain": "评论 / 热点",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "aweme.dy.hot_list",
+        "capability_key": "dy.open.aweme.dy.hot_list",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getHotList"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/hot_list/"
+      },
+      "detail": "get-hot-list.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getMusicCollectionList",
+      "type": "openapi",
+      "name": "getMusicCollectionList",
+      "summary_zh": "获取收藏音乐列表",
+      "search_terms_zh": [
+        "getMusicCollectionList",
+        "获取收藏音乐列表",
+        "互动数据",
+        "开放域",
+        "dy.open.music.collection.list",
+        "music.collection.list",
+        "none",
+        "GET",
+        "/music/collection/list/",
+        "open_id",
+        "cursor",
+        "count",
+        "music_scene",
+        "use_microsecond",
+        "list",
+        "music_id",
+        "title",
+        "author",
+        "duration",
+        "cover",
+        "has_more",
+        "bool",
+        "MusicCollectionListParams",
+        "MusicCollectionListResponse"
+      ],
+      "domain": "互动数据",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "music.collection.list",
+        "capability_key": "dy.open.music.collection.list",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getMusicCollectionList"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/music/collection/list/"
+      },
+      "detail": "get-music-collection-list.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getRelatedId",
+      "type": "openapi",
+      "name": "getRelatedId",
+      "summary_zh": "获取用户关联信息",
+      "search_terms_zh": [
+        "getRelatedId",
+        "获取用户关联信息",
+        "账号",
+        "开放域",
+        "dy.open.account.data",
+        "open.account.data",
+        "none",
+        "GET",
+        "/api/apps/v1/auth/get_related_id/",
+        "open_id",
+        "union_id",
+        "related_id_list",
+        "affiliate_id_list",
+        "GetRelatedIdRequest",
+        "GetRelatedIdResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "open.account.data",
+        "capability_key": "dy.open.account.data",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getRelatedId"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/apps/v1/auth/get_related_id/"
+      },
+      "detail": "get-related-id.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getRoomRealTimeData",
+      "type": "openapi",
+      "name": "getRoomRealTimeData",
+      "summary_zh": "获取直播间实时流量数据",
+      "search_terms_zh": [
+        "getRoomRealTimeData",
+        "获取直播间实时流量数据",
+        "直播",
+        "开放域",
+        "dy.open.live_room_data",
+        "live.room.base.realtime",
+        "none",
+        "POST",
+        "/api/douyin/v1/data/room_real_time/",
+        "query",
+        "open_id",
+        "query_user_open_id",
+        "room_id",
+        "body",
+        "PromotionShortVideoOrderField",
+        "DataGroupList",
+        "TrendUnit",
+        "ConvertDataUnit",
+        "room_data",
+        "RoomRealTimeQueryParams",
+        "RoomRealTimeRequest",
+        "RoomRealTimeResponse"
+      ],
+      "domain": "直播",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "live.room.base.realtime",
+        "capability_key": "dy.open.live_room_data",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getRoomRealTimeData"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/api/douyin/v1/data/room_real_time/"
+      },
+      "detail": "get-room-real-time-data.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getUserBasicData",
+      "type": "openapi",
+      "name": "getUserBasicData",
+      "summary_zh": "获取用户基础属性",
+      "search_terms_zh": [
+        "getUserBasicData",
+        "获取用户基础属性",
+        "账号",
+        "封闭域",
+        "dy.open.aweme.dy.user_basic_data",
+        "aweme.dy.user_basic_data",
+        "none",
+        "POST",
+        "/dy_open_api/ai_platform/data/query_user_basic_info/",
+        "uid",
+        "open_id",
+        "data",
+        "user_info",
+        "open_user_id",
+        "user_create_days",
+        "is_hide_location",
+        "register_gender",
+        "signature",
+        "college_group_id",
+        "UserBasicDataParams",
+        "UserBasicDataResponse",
+        "注册性别"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "closed",
+        "scope": "aweme.dy.user_basic_data",
+        "capability_key": "dy.open.aweme.dy.user_basic_data",
+        "credential_type": "delegate_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserBasicData"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/ai_platform/data/query_user_basic_info/"
+      },
+      "detail": "get-user-basic-data.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getUserCertLabelsInfo",
+      "type": "openapi",
+      "name": "getUserCertLabelsInfo",
+      "summary_zh": "获取用户认证信息",
+      "search_terms_zh": [
+        "getUserCertLabelsInfo",
+        "获取用户认证信息",
+        "账号",
+        "开放域",
+        "dy.open.user.cert.labels_info",
+        "user.cert.labels_info",
+        "none",
+        "GET",
+        "/dy_open_api/v1/user/cert_labels_info/",
+        "open_id",
+        "CertLabelInfo",
+        "LabelStyle",
+        "LabelText",
+        "UserCertLabelsInfoParams",
+        "UserCertLabelsInfoResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "user.cert.labels_info",
+        "capability_key": "dy.open.user.cert.labels_info",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserCertLabelsInfo"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/dy_open_api/v1/user/cert_labels_info/"
+      },
+      "detail": "get-user-cert-labels-info.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getUserCommentData",
+      "type": "openapi",
+      "name": "getUserCommentData",
+      "summary_zh": "获取用户评论数",
+      "search_terms_zh": [
+        "getUserCommentData",
+        "获取用户评论数",
+        "账号",
+        "开放域",
+        "ma.openapi.data.external.user",
+        "ma.user.data",
+        "none",
+        "GET",
+        "/api/apps/v1/user/get_comment/",
+        "open_id",
+        "date_type",
+        "item_id",
+        "result_list",
+        "date",
+        "value",
+        "HomepageItemParams",
+        "HomepageResultResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "ma.user.data",
+        "capability_key": "ma.openapi.data.external.user",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserCommentData"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/apps/v1/user/get_comment/"
+      },
+      "detail": "get-user-comment-data.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getUserConstellation",
+      "type": "openapi",
+      "name": "getUserConstellation",
+      "summary_zh": "获取抖音用户星座信息",
+      "search_terms_zh": [
+        "getUserConstellation",
+        "获取抖音用户星座信息",
+        "账号",
+        "封闭域",
+        "dy.open.ai.user_data_asset",
+        "ai.user_data_asset",
+        "none",
+        "GET",
+        "/dy_open_api/ai/user_data_asset/",
+        "openid",
+        "data",
+        "UserDataAsset",
+        "constellation",
+        "SDK",
+        "星座"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "closed",
+        "scope": "ai.user_data_asset",
+        "capability_key": "dy.open.ai.user_data_asset",
+        "credential_type": "delegate_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserConstellation"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/dy_open_api/ai/user_data_asset/"
+      },
+      "detail": "get-user-constellation.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getUserFansData",
+      "type": "openapi",
+      "name": "getUserFansData",
+      "summary_zh": "获取用户粉丝数",
+      "search_terms_zh": [
+        "getUserFansData",
+        "获取用户粉丝数",
+        "账号",
+        "开放域",
+        "ma.openapi.data.external.user",
+        "ma.user.data",
+        "none",
+        "GET",
+        "/api/apps/v1/user/get_fans/",
+        "open_id",
+        "date_type",
+        "result_list",
+        "date",
+        "value",
+        "HomepageDataParams",
+        "HomepageResultResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "ma.user.data",
+        "capability_key": "ma.openapi.data.external.user",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserFansData"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/apps/v1/user/get_fans/"
+      },
+      "detail": "get-user-fans-data.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getUserFansProfile",
+      "type": "openapi",
+      "name": "getUserFansProfile",
+      "summary_zh": "获取用户粉丝画像",
+      "search_terms_zh": [
+        "getUserFansProfile",
+        "获取用户粉丝画像",
+        "关系",
+        "开放域",
+        "dy.open.fans_statistics",
+        "fans.data.bind",
+        "none",
+        "GET",
+        "/api/douyin/v1/user/fans_data/",
+        "open_id",
+        "gender_distributions",
+        "age_distributions",
+        "geographical_distributions",
+        "FansDataParams",
+        "FansProfileResponse"
+      ],
+      "domain": "关系",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "fans.data.bind",
+        "capability_key": "dy.open.fans_statistics",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserFansProfile"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/douyin/v1/user/fans_data/"
+      },
+      "detail": "get-user-fans-profile.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getUserFollowing",
+      "type": "openapi",
+      "name": "getUserFollowing",
+      "summary_zh": "获取用户关注列表",
+      "search_terms_zh": [
+        "getUserFollowing",
+        "获取用户关注列表",
+        "AI 平台数据",
+        "封闭域",
+        "dy.open.aweme.dy.user_following",
+        "aweme.dy.user_following",
+        "none",
+        "POST",
+        "/dy_open_api/ai_platform/data/get_following_list_info/",
+        "user_id",
+        "cursor",
+        "count",
+        "data",
+        "has_more",
+        "user_list",
+        "FollowingUser",
+        "create_time_list",
+        "FollowingListParams",
+        "FollowingListResponse"
+      ],
+      "domain": "AI 平台数据",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "closed",
+        "scope": "aweme.dy.user_following",
+        "capability_key": "dy.open.aweme.dy.user_following",
+        "credential_type": "delegate_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserFollowing"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/ai_platform/data/get_following_list_info/"
+      },
+      "detail": "get-user-following.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getUserHashMobile",
+      "type": "openapi",
+      "name": "getUserHashMobile",
+      "summary_zh": "获取用户加密手机号（单向哈希）",
+      "search_terms_zh": [
+        "getUserHashMobile",
+        "获取用户加密手机号（单向哈希）",
+        "账号",
+        "开放域",
+        "dy.open.user.info.mobile_hash.parent",
+        "user.info.mobile_hash",
+        "none",
+        "GET",
+        "/api/douyin/v1/user/get_user_hash_mobile/",
+        "open_id",
+        "mobile_hash",
+        "UserHashMobileParams",
+        "UserHashMobileResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "user.info.mobile_hash",
+        "capability_key": "dy.open.user.info.mobile_hash.parent",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserHashMobile"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/douyin/v1/user/get_user_hash_mobile/"
+      },
+      "detail": "get-user-hash-mobile.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getUserInterest",
+      "type": "openapi",
+      "name": "getUserInterest",
+      "summary_zh": "获取用户兴趣标签",
+      "search_terms_zh": [
+        "getUserInterest",
+        "获取用户兴趣标签",
+        "账号",
+        "封闭域",
+        "dy.open.aweme.dy.user_interest",
+        "aweme.dy.user_interest",
+        "none",
+        "POST",
+        "/dy_open_api/ai_platform/data/query_user_interest/",
+        "uid",
+        "open_id",
+        "long_interest",
+        "short_interest",
+        "UserInterestParams",
+        "UserInterestResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "closed",
+        "scope": "aweme.dy.user_interest",
+        "capability_key": "dy.open.aweme.dy.user_interest",
+        "credential_type": "delegate_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserInterest"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/ai_platform/data/query_user_interest/"
+      },
+      "detail": "get-user-interest.md",
+      "has_code_example": true
+    },
+    {
+      "id": "getUserItemData",
+      "type": "openapi",
+      "name": "getUserItemData",
+      "summary_zh": "获取用户视频情况（发布数等）",
+      "search_terms_zh": [
+        "getUserItemData",
+        "获取用户视频情况（发布数等）",
+        "账号",
+        "开放域",
+        "ma.openapi.data.external.user",
+        "ma.user.data",
+        "none",
+        "GET",
+        "/api/apps/v1/user/get_item/",
+        "open_id",
+        "date_type",
+        "result_list",
+        "date",
+        "value",
+        "HomepageDataParams",
+        "HomepageResultResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "ma.user.data",
+        "capability_key": "ma.openapi.data.external.user",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserItemData"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/apps/v1/user/get_item/"
+      },
+      "detail": "get-user-item-data.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getUserLikeData",
+      "type": "openapi",
+      "name": "getUserLikeData",
+      "summary_zh": "获取用户点赞数",
+      "search_terms_zh": [
+        "getUserLikeData",
+        "获取用户点赞数",
+        "账号",
+        "开放域",
+        "ma.openapi.data.external.user",
+        "ma.user.data",
+        "none",
+        "GET",
+        "/api/apps/v1/user/get_like/",
+        "open_id",
+        "date_type",
+        "item_id",
+        "result_list",
+        "date",
+        "value",
+        "HomepageItemParams",
+        "HomepageResultResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "ma.user.data",
+        "capability_key": "ma.openapi.data.external.user",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserLikeData"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/apps/v1/user/get_like/"
+      },
+      "detail": "get-user-like-data.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getUserProfileData",
+      "type": "openapi",
+      "name": "getUserProfileData",
+      "summary_zh": "获取用户主页访问数",
+      "search_terms_zh": [
+        "getUserProfileData",
+        "获取用户主页访问数",
+        "账号",
+        "开放域",
+        "ma.openapi.data.external.user",
+        "ma.user.data",
+        "none",
+        "GET",
+        "/api/apps/v1/user/get_profile/",
+        "open_id",
+        "date_type",
+        "result_list",
+        "date",
+        "value",
+        "HomepageDataParams",
+        "HomepageResultResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "ma.user.data",
+        "capability_key": "ma.openapi.data.external.user",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserProfileData"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/apps/v1/user/get_profile/"
+      },
+      "detail": "get-user-profile-data.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getUserShareData",
+      "type": "openapi",
+      "name": "getUserShareData",
+      "summary_zh": "获取用户分享数",
+      "search_terms_zh": [
+        "getUserShareData",
+        "获取用户分享数",
+        "账号",
+        "开放域",
+        "ma.openapi.data.external.user",
+        "ma.user.data",
+        "none",
+        "GET",
+        "/api/apps/v1/user/get_share/",
+        "open_id",
+        "date_type",
+        "result_list",
+        "date",
+        "value",
+        "HomepageDataParams",
+        "HomepageResultResponse"
+      ],
+      "domain": "账号",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "ma.user.data",
+        "capability_key": "ma.openapi.data.external.user",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getUserShareData"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/api/apps/v1/user/get_share/"
+      },
+      "detail": "get-user-share-data.md",
+      "has_code_example": false
+    },
+    {
+      "id": "getVideoPack",
+      "type": "openapi",
+      "name": "getVideoPack",
+      "summary_zh": "获取视频互动数据",
+      "search_terms_zh": [
+        "getVideoPack",
+        "获取视频互动数据",
+        "视频图文 / 内容输出",
+        "开放域",
+        "dy.open.aweme.video.pack",
+        "aweme.video.pack",
+        "none",
+        "GET",
+        "/dy_open_api/v1/video/pack/",
+        "item_ids",
+        "ReadonlyArray",
+        "ID",
+        "from_uid",
+        "device_id",
+        "resp",
+        "data",
+        "itemId",
+        "title",
+        "cover_info",
+        "author_info",
+        "statistics",
+        "digg_count",
+        "fail_item",
+        "VideoPackParams",
+        "VideoPackResponse"
+      ],
+      "domain": "视频图文 / 内容输出",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "aweme.video.pack",
+        "capability_key": "dy.open.aweme.video.pack",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "getVideoPack"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/dy_open_api/v1/video/pack/"
+      },
+      "detail": "get-video-pack.md",
+      "has_code_example": true
+    },
+    {
+      "id": "modifyActivity",
+      "type": "openapi",
+      "name": "modifyActivity",
+      "summary_zh": "修改任务活动",
+      "search_terms_zh": [
+        "modifyActivity",
+        "修改任务活动",
+        "互动数据",
+        "开放域",
+        "dy.open.open.business.task_manage",
+        "open.business.task_manage",
+        "none",
+        "POST",
+        "/dy_open_api/apps/v3/activity/modify/",
+        "start_time",
+        "add_business_task_info_list",
+        "activity_id",
+        "body",
+        "ModifyActivityRequest",
+        "ModifyActivityResponse"
+      ],
+      "domain": "互动数据",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "open.business.task_manage",
+        "capability_key": "dy.open.open.business.task_manage",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "modifyActivity"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/apps/v3/activity/modify/"
+      },
+      "detail": "modify-activity.md",
+      "has_code_example": true
+    },
+    {
+      "id": "queryActivityInfo",
+      "type": "openapi",
+      "name": "queryActivityInfo",
+      "summary_zh": "查询任务活动信息",
+      "search_terms_zh": [
+        "queryActivityInfo",
+        "查询任务活动信息",
+        "互动数据",
+        "开放域",
+        "dy.open.open.business.task_manage",
+        "open.business.task_manage",
+        "none",
+        "POST",
+        "/dy_open_api/apps/v3/activity/query_info/",
+        "task_id_list",
+        "activity_id",
+        "business_task_info_list",
+        "task_id",
+        "task_name",
+        "start_time",
+        "end_time",
+        "body",
+        "QueryActivityInfoRequest",
+        "QueryActivityInfoResponse"
+      ],
+      "domain": "互动数据",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "open.business.task_manage",
+        "capability_key": "dy.open.open.business.task_manage",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "queryActivityInfo"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/apps/v3/activity/query_info/"
+      },
+      "detail": "query-activity-info.md",
+      "has_code_example": true
+    },
+    {
+      "id": "queryActivityUserCompletionStatus",
+      "type": "openapi",
+      "name": "queryActivityUserCompletionStatus",
+      "summary_zh": "查询用户互动任务完成状态",
+      "search_terms_zh": [
+        "queryActivityUserCompletionStatus",
+        "查询用户互动任务完成状态",
+        "互动数据",
+        "开放域",
+        "dy.open.open.business.task_manage",
+        "open.business.task_verify",
+        "none",
+        "POST",
+        "/dy_open_api/apps/v3/activity/query_activity_user_completion_status/",
+        "target_open_id",
+        "task_id_list",
+        "activity_id",
+        "allied_id",
+        "task_status_list",
+        "task_id",
+        "completed",
+        "bool",
+        "progress",
+        "body",
+        "QueryActivityUserCompletionStatusRequest",
+        "QueryActivityUserCompletionStatusResponse"
+      ],
+      "domain": "互动数据",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "open.business.task_verify",
+        "capability_key": "dy.open.open.business.task_manage",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "queryActivityUserCompletionStatus"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/dy_open_api/apps/v3/activity/query_activity_user_completion_status/"
+      },
+      "detail": "query-activity-user-completion-status.md",
+      "has_code_example": false
+    },
+    {
+      "id": "queryRoomData",
+      "type": "openapi",
+      "name": "queryRoomData",
+      "summary_zh": "通过 roomID 列表获取直播间相关信息",
+      "search_terms_zh": [
+        "queryRoomData",
+        "通过 roomID 列表获取直播间相关信息",
+        "直播",
+        "开放域",
+        "dy.open.live_room_data",
+        "live.room.base.realtime",
+        "none",
+        "POST",
+        "/api/douyin/v2/room/room_data_query/",
+        "query",
+        "open_id",
+        "body",
+        "room_ids",
+        "live_id",
+        "webcast_app_id",
+        "room_list",
+        "RoomDataQueryParams",
+        "RoomDataQueryRequest",
+        "RoomDataQueryResponse"
+      ],
+      "domain": "直播",
+      "constraints": {
+        "requires_user_auth": true,
+        "service_domain": "open",
+        "scope": "live.room.base.realtime",
+        "capability_key": "dy.open.live_room_data",
+        "supported": false,
+        "unsupported_reason": "OpenCard 不支持用户授权；该接口需要用户授权获取 token，卡片不可使用。"
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "queryRoomData"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/api/douyin/v2/room/room_data_query/"
+      },
+      "detail": "query-room-data.md",
+      "has_code_example": false
+    },
+    {
+      "id": "searchExperience",
+      "type": "openapi",
+      "name": "searchExperience",
+      "summary_zh": "抖音图文搜索（大模型场景）",
+      "search_terms_zh": [
+        "searchExperience",
+        "抖音图文搜索（大模型场景）",
+        "搜索",
+        "开放域",
+        "dy.open.aweme.experience.search",
+        "aweme.experience.search",
+        "none",
+        "GET",
+        "/dy_open_api/v1/search/experience/",
+        "keyword",
+        "device_id",
+        "cursor",
+        "count",
+        "search_id",
+        "sort_type",
+        "content_type",
+        "data",
+        "item_id",
+        "title",
+        "cover",
+        "url_list",
+        "width",
+        "height",
+        "duration",
+        "nickname",
+        "has_more",
+        "bool",
+        "SearchExperienceParams",
+        "SearchExperienceResponse"
+      ],
+      "domain": "搜索",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "aweme.experience.search",
+        "capability_key": "dy.open.aweme.experience.search",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "searchExperience"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/dy_open_api/v1/search/experience/"
+      },
+      "detail": "search-experience.md",
+      "has_code_example": true
+    },
+    {
+      "id": "searchGeneral",
+      "type": "openapi",
+      "name": "searchGeneral",
+      "summary_zh": "抖音综合搜索能力",
+      "search_terms_zh": [
+        "searchGeneral",
+        "抖音综合搜索能力",
+        "搜索",
+        "开放域",
+        "dy.open.aweme.dy.search",
+        "aweme.dy.search",
+        "none",
+        "GET",
+        "/dy_open_api/v1/search/dy/",
+        "keyword",
+        "cursor",
+        "count",
+        "search_id",
+        "data",
+        "GeneralSearchItem",
+        "item_id",
+        "title",
+        "cover",
+        "item_type",
+        "author_name",
+        "has_more",
+        "bool",
+        "GeneralSearchParams",
+        "GeneralSearchResponse"
+      ],
+      "domain": "搜索",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "aweme.dy.search",
+        "capability_key": "dy.open.aweme.dy.search",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "searchGeneral"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/dy_open_api/v1/search/dy/"
+      },
+      "detail": "search-general.md",
+      "has_code_example": true
+    },
+    {
+      "id": "searchLive",
+      "type": "openapi",
+      "name": "searchLive",
+      "summary_zh": "抖音直播垂搜能力",
+      "search_terms_zh": [
+        "searchLive",
+        "抖音直播垂搜能力",
+        "搜索",
+        "开放域",
+        "dy.open.aweme.dylive.search",
+        "aweme.dylive.search",
+        "none",
+        "GET",
+        "/dy_open_api/v1/search/dy/live/",
+        "keyword",
+        "cursor",
+        "count",
+        "search_id",
+        "data",
+        "lives",
+        "author",
+        "nickname",
+        "avatar_thumb",
+        "rawdata",
+        "id_str",
+        "status",
+        "cover",
+        "LiveCover",
+        "title",
+        "video_feed_tag",
+        "has_more",
+        "bool",
+        "SearchLiveParams",
+        "SearchLiveResponse"
+      ],
+      "domain": "搜索",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "aweme.dylive.search",
+        "capability_key": "dy.open.aweme.dylive.search",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "searchLive"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/dy_open_api/v1/search/dy/live/"
+      },
+      "detail": "search-live.md",
+      "has_code_example": true
+    },
+    {
+      "id": "searchMusic",
+      "type": "openapi",
+      "name": "searchMusic",
+      "summary_zh": "抖音音乐垂搜",
+      "search_terms_zh": [
+        "searchMusic",
+        "抖音音乐垂搜",
+        "搜索",
+        "开放域",
+        "dy.open.aweme.music.search",
+        "aweme.music.search",
+        "none",
+        "GET",
+        "/dy_open_api/v1/search/music/",
+        "keyword",
+        "cursor",
+        "count",
+        "data",
+        "result",
+        "mid",
+        "cover",
+        "author",
+        "duration",
+        "title",
+        "tag",
+        "doyin_share_url",
+        "has_more",
+        "bool",
+        "SearchMusicParams",
+        "SearchMusicResponse"
+      ],
+      "domain": "搜索",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "aweme.music.search",
+        "capability_key": "dy.open.aweme.music.search",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "searchMusic"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/dy_open_api/v1/search/music/"
+      },
+      "detail": "search-music.md",
+      "has_code_example": true
+    },
+    {
+      "id": "searchUser",
+      "type": "openapi",
+      "name": "searchUser",
+      "summary_zh": "抖音用户垂搜能力",
+      "search_terms_zh": [
+        "searchUser",
+        "抖音用户垂搜能力",
+        "搜索",
+        "开放域",
+        "dy.open.aweme.discover.search",
+        "aweme.discover.search",
+        "none",
+        "GET",
+        "/dy_open_api/v1/search/discover/",
+        "keyword",
+        "cursor",
+        "count",
+        "search_id",
+        "data",
+        "result",
+        "nickname",
+        "avatar_thumb",
+        "url_list",
+        "width",
+        "height",
+        "custom_verify",
+        "verification_type",
+        "account_cert_info",
+        "live_status",
+        "room_id",
+        "has_more",
+        "bool",
+        "SearchUserParams",
+        "SearchUserResponse"
+      ],
+      "domain": "搜索",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "aweme.discover.search",
+        "capability_key": "dy.open.aweme.discover.search",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "searchUser"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/dy_open_api/v1/search/discover/"
+      },
+      "detail": "search-user.md",
+      "has_code_example": true
+    },
+    {
+      "id": "searchVideo",
+      "type": "openapi",
+      "name": "searchVideo",
+      "summary_zh": "抖音视频搜索（大模型场景）",
+      "search_terms_zh": [
+        "searchVideo",
+        "抖音视频搜索（大模型场景）",
+        "搜索",
+        "开放域",
+        "dy.open.aweme.dy.video_search",
+        "aweme.dy.video_search",
+        "none",
+        "GET",
+        "/dy_open_api/v1/search/video/",
+        "device_id",
+        "keyword",
+        "count",
+        "cursor",
+        "open_id",
+        "publish_time",
+        "search_id",
+        "sort_type",
+        "data",
+        "video_list",
+        "item_id",
+        "title",
+        "cover",
+        "create_time",
+        "avatar",
+        "nickname",
+        "statistics",
+        "digg_count",
+        "link",
+        "has_more",
+        "bool",
+        "VideoSearchParams",
+        "VideoSearchResponse"
+      ],
+      "domain": "搜索",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "aweme.dy.video_search",
+        "capability_key": "dy.open.aweme.dy.video_search",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "searchVideo"
+      },
+      "http": {
+        "method": "GET",
+        "path": "/dy_open_api/v1/search/video/"
+      },
+      "detail": "search-video.md",
+      "has_code_example": true
+    },
+    {
+      "id": "searchVision",
+      "type": "openapi",
+      "name": "searchVision",
+      "summary_zh": "抖音图搜能力",
+      "search_terms_zh": [
+        "searchVision",
+        "抖音图搜能力",
+        "搜索",
+        "开放域",
+        "dy.open.vison.search",
+        "vision.search",
+        "none",
+        "POST",
+        "/api/douyin/v1/search/vision_geneal/",
+        "image",
+        "Blob",
+        "ArrayBuffer",
+        "Uint8Array",
+        "URL",
+        "blob",
+        "base64",
+        "_rticket",
+        "ac",
+        "os",
+        "device_id",
+        "os_version",
+        "is_android_pad",
+        "cpu_support_64",
+        "language",
+        "device_type",
+        "host_abi",
+        "resolution",
+        "os_api",
+        "device_brand",
+        "device_platform",
+        "is_android_fold",
+        "dpi",
+        "ts",
+        "data",
+        "business_config",
+        "object",
+        "business_data",
+        "item_id",
+        "title",
+        "cover",
+        "author_name",
+        "similarity",
+        "VisionSearchParams",
+        "VisionSearchResponse"
+      ],
+      "domain": "搜索",
+      "constraints": {
+        "requires_user_auth": false,
+        "service_domain": "open",
+        "scope": "vision.search",
+        "capability_key": "dy.open.vison.search",
+        "credential_type": "application_token",
+        "supported": true
+      },
+      "sdk": {
+        "package": "@open-dy/ai_coding_sdk/openapi",
+        "method": "searchVision"
+      },
+      "http": {
+        "method": "POST",
+        "path": "/api/douyin/v1/search/vision_geneal/"
+      },
+      "detail": "search-vision.md",
+      "has_code_example": true
+    }
+  ]
+}

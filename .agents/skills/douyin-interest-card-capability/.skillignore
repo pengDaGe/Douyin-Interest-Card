@@ -1,0 +1,4 @@
+.DS_Store
+__MACOSX
+# Runtime discovery reads the existing capability indexes directly.
+scripts/search-capabilities.mjs

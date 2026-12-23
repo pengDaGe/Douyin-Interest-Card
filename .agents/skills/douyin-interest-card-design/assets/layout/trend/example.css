@@ -1,0 +1,81 @@
+.recipe-text { color: var(--text-primary); font-size: 14px; line-height: 20px; }
+
+.pattern-title {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 24px;
+}
+
+.widget-header {
+  margin-bottom: 0;
+}
+
+.trend-metric {
+  display: flex;
+  min-height: 15vh;
+  align-items: flex-end;
+  gap: 1.7vw;
+  padding: 1.7vh 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.trend-value {
+  color: #fff;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -3.6px;
+  line-height: 36px;
+}
+
+.trend-unit,
+.trend-delta {
+  margin-bottom: 0.4vh;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.trend-unit {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.trend-delta {
+  color: #ff738d;
+  font-weight: 600;
+}
+
+.trend-analysis {
+  padding: 2vh 0;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.signal-list {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  margin-top: 3.7vh;
+  gap: 1.3vh;
+  min-height: 0;
+}
+
+.signal {
+  display: flex;
+  min-height: 7.9vh;
+  flex: 1 1 0;
+  align-items: center;
+  padding: 0 2.6vw;
+  border-left: 2px solid #ff738d;
+  color: rgba(255, 255, 255, 0.74);
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.signal-label {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 12px;
+  line-height: 18px; }

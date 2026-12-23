@@ -1,0 +1,152 @@
+.recipe-text { color: var(--text-primary); font-size: 14px; line-height: 20px; }
+
+.entity-list {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  margin-top: 2.2vh;
+  gap: 2.2vh;
+  min-height: 0;
+}
+
+.content-list {
+  gap: 3.67vh;
+}
+
+.content-card {
+  display: flex;
+  min-height: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3.2vw;
+  overflow: hidden;
+}
+
+.content-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.content-title-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1.3vw;
+}
+
+.content-title-row .content-title {
+  margin: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.93);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content-account {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1.1vw;
+}
+
+.content-meta-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.8vh;
+  gap: 2.4vw;
+}
+
+.content-avatar {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.content-account .content-author {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 10.966px;
+  font-weight: 700;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content-copy .content-description {
+  display: block;
+  margin: 0.8vh 0 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 10.966px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content-fields-1 .content-copy .content-description {
+  display: block;
+  max-height: 7.8vh;
+  line-height: 14.352px;
+  white-space: normal;
+}
+
+.content-stats {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1.2vw;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 10.966px;
+  line-height: 18px;
+}
+
+.content-stats .content-like-count {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 10.966px;
+  line-height: 18px; }
+
+.content-stats .content-like-count {
+  font-weight: 500;
+}
+
+.content-thumb-wrap {
+  position: relative;
+  width: 18.7vw;
+  height: 18.7vw;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.content-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content-fields-4 .content-card,
+.content-fields-5 .content-card {
+  align-items: flex-start;
+}
+
+.content-fields-4 .content-copy,
+.content-fields-5 .content-copy {
+  justify-content: flex-start;
+}

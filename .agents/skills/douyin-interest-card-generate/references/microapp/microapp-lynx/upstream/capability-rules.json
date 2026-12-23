@@ -1,0 +1,1584 @@
+{
+  "schema": "lynx-capability-rules.v1",
+  "compilerVersion": "3",
+  "semanticSha256": "ae0fc53da96422908f88d8b4e68ef278f5f22dda44913d11c4b4c24014f49ca7",
+  "rules": [
+    {
+      "id": "00bc693a89398dc6568a",
+      "kind": "css-selector",
+      "target": "::first-letter",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 372,
+        "text": "| `::before`, `::after`, `::first-line`, `::first-letter`, `::marker`, `::backdrop` | 🚫 | Parse but never render | Real nodes (4.8) |"
+      }
+    },
+    {
+      "id": "01c47852595e12999db6",
+      "kind": "css-value",
+      "target": "display",
+      "value": "list-item",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 195,
+        "text": "| `display: list-item` | 🚫 | No list markers | Real marker nodes |"
+      }
+    },
+    {
+      "id": "04f86bfcbf4f2566604e",
+      "kind": "css-function",
+      "target": "clamp",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 421,
+        "text": "| `min()` / `max()` / `clamp()` | 🚫 | — | Explicit sizes, `rpx`, or JS classes |"
+      }
+    },
+    {
+      "id": "07159819e807dbd0868f",
+      "kind": "api",
+      "target": "tt.matchMedia",
+      "source": {
+        "path": "references/api_diff.md",
+        "line": 19,
+        "text": "| `tt.matchMedia` | 🚫 | Runtime media queries unavailable (CSS `@media` too). | Window info + class switching (Example 4; `css_diff.md` §4.4). |"
+      }
+    },
+    {
+      "id": "08b45cec9df52fb882c0",
+      "kind": "api",
+      "target": "tt.createMediaQueryObserver",
+      "source": {
+        "path": "references/api_diff.md",
+        "line": 20,
+        "text": "| `MediaQueryObserver` (incl. `createMediaQueryObserver`) | 🚫 | Observer never fires. | Same as `tt.matchMedia` (Example 4). |"
+      }
+    },
+    {
+      "id": "092260b57eed4acf0098",
+      "kind": "css-selector",
+      "target": ":checked",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 370,
+        "text": "| `:checked`, `:disabled`, `:enabled` | 🚫 | Parse but never match | State classes from data (`.disabled`) |"
+      }
+    },
+    {
+      "id": "0c0c7c1b7e4d948820fd",
+      "kind": "attribute",
+      "target": "controls",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "10933d5e73321c2d7bac",
+      "kind": "css-property",
+      "target": "pointer-events",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 515,
+        "text": "| `pointer-events` | 🚫 | — | Conditional rendering / event handling |"
+      }
+    },
+    {
+      "id": "10c4ba65cee0449dcb59",
+      "kind": "attribute",
+      "target": "enhanced",
+      "component": "scroll-view",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 46,
+        "text": "| `scroll-view` | 🔁 | Unsupported attributes: `enhanced`, `refresher-threshold`. Behavior: `bounces` works directly (no enhanced mode needed); class-selector based node selection unsupported. Page-level scrolling: root `scroll-view` with `height: 100%` (generation-constraints.md#page-scrolling). Horizontal scrolling: wrap all content in one direct child `view` track laid out as a Flex row with an explicit total width — see `css_diff.md` §4.2; avoid extra wrappers between `scroll-view` and the track. High-performance list mode is available through `type=\"list\"` plus direct `list-item` children; see [High-Performance List Mode](#high-performance-list-mode). |"
+      }
+    },
+    {
+      "id": "11be283d05f941e6d56d",
+      "kind": "css-value",
+      "target": "width",
+      "value": "min-content",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 397,
+        "text": "| `width: min-content` / `height: min-content` / `flex-basis: min-content` | 🚫 | Unsupported for intrinsic sizes. In `flex-basis` the value parses as `0px` | `auto` or fixed values |"
+      }
+    },
+    {
+      "id": "125c873b263d528447ba",
+      "kind": "attribute",
+      "target": "vslide-gesture-in-fullscreen",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "12ce90fa30cb27ed40f7",
+      "kind": "attribute",
+      "target": "canvas-id",
+      "component": "canvas",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 87,
+        "text": "| `canvas` | 🔁 | Requires a page.json switch (below). Unsupported: `canvas-id` (Canvas V1). |"
+      }
+    },
+    {
+      "id": "19189b2d2b7197a36ee9",
+      "kind": "attribute",
+      "target": "definition.adaptiveBitrate",
+      "component": "video",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 79,
+        "text": "| `video` | ⚠️ | Unsupported attributes: `enable-play-in-background`, `pre-render-mode`, `pre-render-size`, `show-casting-button`, `definition.adaptiveBitrate`, `definition.format`, `definition.list.fileSize`. Unsupported events: `bindprerender`. Dynamic nested definition values require manual review. |"
+      }
+    },
+    {
+      "id": "1b6ab1698d48defebeee",
+      "kind": "css-value",
+      "target": "white-space",
+      "value": "pre-wrap",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 339,
+        "text": "| `white-space: pre / pre-wrap / pre-line / break-spaces` | 🚫 | — | Real line-break nodes or preprocessed text |"
+      }
+    },
+    {
+      "id": "1b8b24f8a4d005b29ce9",
+      "kind": "attribute",
+      "target": "show-screen-lock-button",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "1d5df3e4b0b97ac4d4c3",
+      "kind": "component",
+      "target": "navigator",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 71,
+        "text": "| `navigator` | 🚫 | Use JS navigation APIs or project navigation patterns. |"
+      }
+    },
+    {
+      "id": "20baed31c2caff456d5e",
+      "kind": "attribute",
+      "target": "duration-limit",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "2188c7864f8457997202",
+      "kind": "attribute",
+      "target": "definition.format",
+      "component": "video",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 79,
+        "text": "| `video` | ⚠️ | Unsupported attributes: `enable-play-in-background`, `pre-render-mode`, `pre-render-size`, `show-casting-button`, `definition.adaptiveBitrate`, `definition.format`, `definition.list.fileSize`. Unsupported events: `bindprerender`. Dynamic nested definition values require manual review. |"
+      }
+    },
+    {
+      "id": "26373b67700161191087",
+      "kind": "css-value",
+      "target": "grid-template-columns",
+      "value": "subgrid",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 255,
+        "text": "| Named lines, `subgrid` | 🚫 | — | Numeric lines; flatten structure |"
+      }
+    },
+    {
+      "id": "269873f1688f14d9cec9",
+      "kind": "attribute",
+      "target": "enable-play-gesture",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "2781432340ad42e652ab",
+      "kind": "css-selector",
+      "target": ":has",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 371,
+        "text": "| `:is()`, `:where()`, `:has()` | 🚫 | — | Expand to explicit classes |"
+      }
+    },
+    {
+      "id": "28bdcf9bca7d6bb86160",
+      "kind": "attribute",
+      "target": "show-playback-rate-btn",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "2b0197673763f2fd5105",
+      "kind": "css-value",
+      "target": "display",
+      "value": "inline",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 190,
+        "text": "| `display: inline` | 🚫 | No inline text flow | Remove; style text through `text` nodes/classes |"
+      }
+    },
+    {
+      "id": "2cc51769c0ed82a24dcb",
+      "kind": "css-value",
+      "target": "position",
+      "value": "static",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 277,
+        "text": "| `position: static` | 🚫 | Does not exist | Remove; default already behaves as non-static |"
+      }
+    },
+    {
+      "id": "2d799d12e3f3ab570066",
+      "kind": "attribute",
+      "target": "show-casting-button",
+      "component": "video",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 79,
+        "text": "| `video` | ⚠️ | Unsupported attributes: `enable-play-in-background`, `pre-render-mode`, `pre-render-size`, `show-casting-button`, `definition.adaptiveBitrate`, `definition.format`, `definition.list.fileSize`. Unsupported events: `bindprerender`. Dynamic nested definition values require manual review. |"
+      }
+    },
+    {
+      "id": "344bab60213bff6673de",
+      "kind": "attribute",
+      "target": "enable-dark-water-mark",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "3528ddc28029f36a8124",
+      "kind": "css-property",
+      "target": "tab-size",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 347,
+        "text": "| `writing-mode` / `text-orientation` / `unicode-bidi` / `hyphens` / `tab-size` | 🚫 | — | Data-layer handling; `transform` rotation if truly needed |"
+      }
+    },
+    {
+      "id": "353b32d4082965eef03a",
+      "kind": "css-selector",
+      "target": ">>>",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 374,
+        "text": "| `::v-deep` / `>>>` / `/deep/` scoped-style escapes | 🚫 | Framework-source syntax, not TTSS | Resolve at framework source (`third_party_framework_diff.md`) |"
+      }
+    },
+    {
+      "id": "36507d657228855310fd",
+      "kind": "css-property",
+      "target": "word-break",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 342,
+        "text": "| `word-break` / `overflow-wrap` / `word-wrap` | 🚫 | Stripped at encode | Control container width and `white-space` |"
+      }
+    },
+    {
+      "id": "36823c7adec70c7ea9c2",
+      "kind": "css-selector",
+      "target": "::before",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 372,
+        "text": "| `::before`, `::after`, `::first-line`, `::first-letter`, `::marker`, `::backdrop` | 🚫 | Parse but never render | Real nodes (4.8) |"
+      }
+    },
+    {
+      "id": "3a5882a32cb4a3f9a15d",
+      "kind": "attribute",
+      "target": "placeholder-class",
+      "component": "input",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 60,
+        "text": "| `input` | 🔁 | Unsupported attributes: `placeholder-class`. Style placeholders with `::placeholder` instead. `type=\"number\"` does not display masked `**` content. |"
+      }
+    },
+    {
+      "id": "407be388f88b2472f610",
+      "kind": "component",
+      "target": "aweme-data",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 106,
+        "text": "| `aweme-data` | 🚫 | Report unsupported Douyin data component. |"
+      }
+    },
+    {
+      "id": "40c1976bf81c84fe3ca9",
+      "kind": "css-property",
+      "target": "text-transform",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 343,
+        "text": "| `text-transform` | 🚫 | — | Transform in the data layer |"
+      }
+    },
+    {
+      "id": "4109eea328cebda9ca33",
+      "kind": "css-function",
+      "target": "oklch",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 399,
+        "text": "| `oklch()` / `lab()` / `color-mix()` and other modern color functions | 🚫 | Absent from the support matrix | Resolve to hex/`rgb()`/`hsl()` before output |"
+      }
+    },
+    {
+      "id": "419c24e5e33cba30b415",
+      "kind": "attribute",
+      "target": "clue-component-id",
+      "component": "form",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 54,
+        "text": "| `form` | 🔁 | Unsupported attributes: `conversion-target`, `clue-component-id`. For `bindsubmit`/`bindreset` geometry, apply the component event rule above. |"
+      }
+    },
+    {
+      "id": "461a3763f867210480db",
+      "kind": "attribute",
+      "target": "poster-size",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "461af41f59f4a2a90e88",
+      "kind": "attribute",
+      "target": "auto-height",
+      "component": "textarea",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 61,
+        "text": "| `textarea` | 🔁 | Unsupported attributes: `auto-height`, `disable-default-padding`, `show-confirm-bar`, `placeholder-class`. Unsupported event: `bindlinechange`; `bindkeyboardheightchange.detail.duration` is unavailable. Set explicit height instead of `auto-height`. For both `input` and `textarea`, keyboard dismissal differs from WebView because Lynx defaults to page-tap dismissal, not scroll dismissal. |"
+      }
+    },
+    {
+      "id": "4f4bda19b582c5984b20",
+      "kind": "css-selector",
+      "target": ":disabled",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 370,
+        "text": "| `:checked`, `:disabled`, `:enabled` | 🚫 | Parse but never match | State classes from data (`.disabled`) |"
+      }
+    },
+    {
+      "id": "51052efc975d7454b56d",
+      "kind": "css-selector",
+      "target": "[attr]",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 363,
+        "text": "| `[attr]`, `[attr='v']` | 🚫 | Parse but never match for styling | Explicit state classes |"
+      }
+    },
+    {
+      "id": "559d14750de1a8f8cc10",
+      "kind": "css-selector",
+      "target": "::marker",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 372,
+        "text": "| `::before`, `::after`, `::first-line`, `::first-letter`, `::marker`, `::backdrop` | 🚫 | Parse but never render | Real nodes (4.8) |"
+      }
+    },
+    {
+      "id": "56e0ce81bf12271a37d8",
+      "kind": "attribute",
+      "target": "display-multiple-items",
+      "component": "swiper-item",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 47,
+        "text": "| `swiper` / `swiper-item` | 🔁 | Unsupported attributes: `display-multiple-items`, `easing-function`. `indicator-color`/`indicator-active-color` only accept `rgb()`/`rgba()` formats. |"
+      }
+    },
+    {
+      "id": "59631a9db06037761e39",
+      "kind": "attribute",
+      "target": "bindwaiting",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "5c8ec9453c7a13bedd1e",
+      "kind": "css-value",
+      "target": "white-space",
+      "value": "break-spaces",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 339,
+        "text": "| `white-space: pre / pre-wrap / pre-line / break-spaces` | 🚫 | — | Real line-break nodes or preprocessed text |"
+      }
+    },
+    {
+      "id": "5ce0e3e42d6b1080ee87",
+      "kind": "css-selector",
+      "target": "html",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 373,
+        "text": "| `html` / `body` type selectors | 🚫 | No such nodes in the TTML tree — never match | Map to `page` / root `view` (Core 8) |"
+      }
+    },
+    {
+      "id": "5e8568b24c16d5db022c",
+      "kind": "css-selector",
+      "target": ":nth-child",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 369,
+        "text": "| `:first-child`, `:nth-child()`, all structural | 🚫 | Parse but never match — silent | Index classes via `tt:for` (4.9) |"
+      }
+    },
+    {
+      "id": "5ef9f1e6f34b12b8db3e",
+      "kind": "css-at-rule",
+      "target": "@layer",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 450,
+        "text": "| `@supports` / `@layer` / `@charset` / `@namespace` / `@container` / `@scope` | 🚫 | — | Build-time or runtime branching |"
+      }
+    },
+    {
+      "id": "61c9e87c0e7012e3b339",
+      "kind": "css-selector",
+      "target": "[attr=]",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 363,
+        "text": "| `[attr]`, `[attr='v']` | 🚫 | Parse but never match for styling | Explicit state classes |"
+      }
+    },
+    {
+      "id": "61cdac11b3ee07a2043c",
+      "kind": "attribute",
+      "target": "easing-function",
+      "component": "swiper-item",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 47,
+        "text": "| `swiper` / `swiper-item` | 🔁 | Unsupported attributes: `display-multiple-items`, `easing-function`. `indicator-color`/`indicator-active-color` only accept `rgb()`/`rgba()` formats. |"
+      }
+    },
+    {
+      "id": "6215738a323bc8cf89cc",
+      "kind": "css-selector",
+      "target": ":first-child",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 369,
+        "text": "| `:first-child`, `:nth-child()`, all structural | 🚫 | Parse but never match — silent | Index classes via `tt:for` (4.9) |"
+      }
+    },
+    {
+      "id": "6627ba9d9a2db2e4c7d9",
+      "kind": "css-selector",
+      "target": "[attr*=]",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 364,
+        "text": "| `[attr*=]`, `[attr^=]`, `[attr$=]` | 🚫 | Parse but never match for styling | Explicit state classes |"
+      }
+    },
+    {
+      "id": "6640266a841d3d729b11",
+      "kind": "css-at-rule",
+      "target": "@namespace",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 450,
+        "text": "| `@supports` / `@layer` / `@charset` / `@namespace` / `@container` / `@scope` | 🚫 | — | Build-time or runtime branching |"
+      }
+    },
+    {
+      "id": "6afa522f3e366d7e7353",
+      "kind": "attribute",
+      "target": "enable-play-in-background",
+      "component": "video",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 79,
+        "text": "| `video` | ⚠️ | Unsupported attributes: `enable-play-in-background`, `pre-render-mode`, `pre-render-size`, `show-casting-button`, `definition.adaptiveBitrate`, `definition.format`, `definition.list.fileSize`. Unsupported events: `bindprerender`. Dynamic nested definition values require manual review. |"
+      }
+    },
+    {
+      "id": "6ee197831b04f8ae2126",
+      "kind": "attribute",
+      "target": "enable-play-in-background",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "730083f5d90777d202a3",
+      "kind": "component",
+      "target": "camera",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 81,
+        "text": "| `camera` | 🚫 | Report unsupported camera. |"
+      }
+    },
+    {
+      "id": "74af7ac612cb928a6ec0",
+      "kind": "css-property",
+      "target": "scroll-behavior",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 519,
+        "text": "| `scroll-behavior` | 🚫 | — | `scroll-view` attributes/APIs |"
+      }
+    },
+    {
+      "id": "752513d77229d6b091c0",
+      "kind": "css-property",
+      "target": "text-orientation",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 347,
+        "text": "| `writing-mode` / `text-orientation` / `unicode-bidi` / `hyphens` / `tab-size` | 🚫 | — | Data-layer handling; `transform` rotation if truly needed |"
+      }
+    },
+    {
+      "id": "77342877953525923c1a",
+      "kind": "css-selector",
+      "target": "::first-line",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 372,
+        "text": "| `::before`, `::after`, `::first-line`, `::first-letter`, `::marker`, `::backdrop` | 🚫 | Parse but never render | Real nodes (4.8) |"
+      }
+    },
+    {
+      "id": "7af9114adc8c02a9f78c",
+      "kind": "attribute",
+      "target": "lazy-load",
+      "component": "image",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 77,
+        "text": "| `image` | 🔁 | Unsupported attribute: `lazy-load`. `mode` only supports `scaleToFill`, `aspectFit`, `aspectFill`, `center`. `webp` attribute is ineffective — WebP always parses. Does not render `.svg`; use the Lynx-added `svg` component. Give images explicit size or `aspect-ratio`. |"
+      }
+    },
+    {
+      "id": "7b36435d956ab648f817",
+      "kind": "css-at-rule",
+      "target": "@scope",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 450,
+        "text": "| `@supports` / `@layer` / `@charset` / `@namespace` / `@container` / `@scope` | 🚫 | — | Build-time or runtime branching |"
+      }
+    },
+    {
+      "id": "7bc165e285ab4b622f92",
+      "kind": "css-function",
+      "target": "color-mix",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 399,
+        "text": "| `oklch()` / `lab()` / `color-mix()` and other modern color functions | 🚫 | Absent from the support matrix | Resolve to hex/`rgb()`/`hsl()` before output |"
+      }
+    },
+    {
+      "id": "7fdcbe0b50268acaf789",
+      "kind": "css-at-rule",
+      "target": "@media",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 449,
+        "text": "| `@media` | 🚫 | Never takes effect | `rpx`/`vw` fluid sizing or JS classes (4.4) |"
+      }
+    },
+    {
+      "id": "7fe7e0b8ba938a09f4a2",
+      "kind": "api",
+      "target": "tt.pageScrollTo",
+      "source": {
+        "path": "references/api_diff.md",
+        "line": 16,
+        "text": "| `tt.pageScrollTo` | 🚫 | Lynx pages have no global page scroll to target. | Drive the root `scroll-view` instead (Example 1). |"
+      }
+    },
+    {
+      "id": "8058064c517b4450a0e4",
+      "kind": "attribute",
+      "target": "vslide-gesture",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "823a8df4e67a378c01f9",
+      "kind": "css-value",
+      "target": "height",
+      "value": "min-content",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 397,
+        "text": "| `width: min-content` / `height: min-content` / `flex-basis: min-content` | 🚫 | Unsupported for intrinsic sizes. In `flex-basis` the value parses as `0px` | `auto` or fixed values |"
+      }
+    },
+    {
+      "id": "8310c8d6bd278b359cc5",
+      "kind": "component",
+      "target": "movable-view",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 48,
+        "text": "| `movable-area` / `movable-view` | 🚫 | Report unsupported draggable behavior; propose gesture/JS alternatives only if requirements allow. |"
+      }
+    },
+    {
+      "id": "83778eef31d9d65f021d",
+      "kind": "api",
+      "target": "tt.createAnimation",
+      "source": {
+        "path": "references/api_diff.md",
+        "line": 17,
+        "text": "| `tt.createAnimation` | 🚫 | Imperative animation builder unavailable. | CSS transitions/animations + state classes (Example 2; `css_diff.md` §3.11). |"
+      }
+    },
+    {
+      "id": "87253628b32c84b8525c",
+      "kind": "css-function",
+      "target": "max",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 421,
+        "text": "| `min()` / `max()` / `clamp()` | 🚫 | — | Explicit sizes, `rpx`, or JS classes |"
+      }
+    },
+    {
+      "id": "883ed002e94f2b081d14",
+      "kind": "api",
+      "target": "NodesRef.fields.computedStyle",
+      "source": {
+        "path": "references/api_diff.md",
+        "line": 22,
+        "text": "| `NodesRef.fields.computedStyle` | 🚫 | Computed style reads unavailable. | Geometry via `boundingClientRect`; style state from data (Example 5). |"
+      }
+    },
+    {
+      "id": "8875a420291ac8a3dbd1",
+      "kind": "css-selector",
+      "target": "[attr^=]",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 364,
+        "text": "| `[attr*=]`, `[attr^=]`, `[attr$=]` | 🚫 | Parse but never match for styling | Explicit state classes |"
+      }
+    },
+    {
+      "id": "8b08928eef6a6ae511c5",
+      "kind": "component",
+      "target": "live-preview",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 80,
+        "text": "| `live-preview` | 🚫 | Report unsupported live preview. |"
+      }
+    },
+    {
+      "id": "8b187f86e0bff59fc815",
+      "kind": "attribute",
+      "target": "placeholder-class",
+      "component": "textarea",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 61,
+        "text": "| `textarea` | 🔁 | Unsupported attributes: `auto-height`, `disable-default-padding`, `show-confirm-bar`, `placeholder-class`. Unsupported event: `bindlinechange`; `bindkeyboardheightchange.detail.duration` is unavailable. Set explicit height instead of `auto-height`. For both `input` and `textarea`, keyboard dismissal differs from WebView because Lynx defaults to page-tap dismissal, not scroll dismissal. |"
+      }
+    },
+    {
+      "id": "8ba80bc8066080f19126",
+      "kind": "attribute",
+      "target": "bindkeyboardheightchange.detail.duration",
+      "component": "textarea",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 61,
+        "text": "| `textarea` | 🔁 | Unsupported attributes: `auto-height`, `disable-default-padding`, `show-confirm-bar`, `placeholder-class`. Unsupported event: `bindlinechange`; `bindkeyboardheightchange.detail.duration` is unavailable. Set explicit height instead of `auto-height`. For both `input` and `textarea`, keyboard dismissal differs from WebView because Lynx defaults to page-tap dismissal, not scroll dismissal. |"
+      }
+    },
+    {
+      "id": "8cdd29706c4f7699da1d",
+      "kind": "css-selector",
+      "target": ":where",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 371,
+        "text": "| `:is()`, `:where()`, `:has()` | 🚫 | — | Expand to explicit classes |"
+      }
+    },
+    {
+      "id": "8d8165d059083ba61d78",
+      "kind": "attribute",
+      "target": "bindclosebackground",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "8d81a425fa8f435e07aa",
+      "kind": "attribute",
+      "target": "bindcontrolstoggle",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "8e1869190eaf951d9921",
+      "kind": "css-selector",
+      "target": "body",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 373,
+        "text": "| `html` / `body` type selectors | 🚫 | No such nodes in the TTML tree — never match | Map to `page` / root `view` (Core 8) |"
+      }
+    },
+    {
+      "id": "8e71cb1421bcd1c63134",
+      "kind": "attribute",
+      "target": "easing-function",
+      "component": "swiper",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 47,
+        "text": "| `swiper` / `swiper-item` | 🔁 | Unsupported attributes: `display-multiple-items`, `easing-function`. `indicator-color`/`indicator-active-color` only accept `rgb()`/`rgba()` formats. |"
+      }
+    },
+    {
+      "id": "8e8bf71ba963bfe31614",
+      "kind": "attribute",
+      "target": "encrypted-token",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "9583d08ad478bfed91b0",
+      "kind": "css-selector",
+      "target": "::after",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 372,
+        "text": "| `::before`, `::after`, `::first-line`, `::first-letter`, `::marker`, `::backdrop` | 🚫 | Parse but never render | Real nodes (4.8) |"
+      }
+    },
+    {
+      "id": "98d8b07cd9680c737f8a",
+      "kind": "attribute",
+      "target": "direction",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "99635f260fed289c2a80",
+      "kind": "attribute",
+      "target": "playback-rate-list",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "9974d0d499ebf79c7590",
+      "kind": "attribute",
+      "target": "class",
+      "component": "rich-text",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 21,
+        "text": "| `rich-text` | ⚠️ | `class` attribute unsupported. Rendered through web-view: avoid many instances on one page (high memory). |"
+      }
+    },
+    {
+      "id": "9abc239a7d45c0ede951",
+      "kind": "attribute",
+      "target": "pre-render-size",
+      "component": "video",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 79,
+        "text": "| `video` | ⚠️ | Unsupported attributes: `enable-play-in-background`, `pre-render-mode`, `pre-render-size`, `show-casting-button`, `definition.adaptiveBitrate`, `definition.format`, `definition.list.fileSize`. Unsupported events: `bindprerender`. Dynamic nested definition values require manual review. |"
+      }
+    },
+    {
+      "id": "9b6cfcf692b1abc98f13",
+      "kind": "css-selector",
+      "target": ":is",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 371,
+        "text": "| `:is()`, `:where()`, `:has()` | 🚫 | — | Expand to explicit classes |"
+      }
+    },
+    {
+      "id": "a05ec3c1c66009883415",
+      "kind": "api",
+      "target": "SelectorQuery.selectViewport",
+      "source": {
+        "path": "references/api_diff.md",
+        "line": 21,
+        "text": "| `SelectorQuery.selectViewport` | 🚫 | No viewport query target. | Query an explicit node instead (Example 5). |"
+      }
+    },
+    {
+      "id": "a3703f3e0e841ea45101",
+      "kind": "css-property",
+      "target": "overflow-wrap",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 342,
+        "text": "| `word-break` / `overflow-wrap` / `word-wrap` | 🚫 | Stripped at encode | Control container width and `white-space` |"
+      }
+    },
+    {
+      "id": "a467b168f500ea058e26",
+      "kind": "attribute",
+      "target": "pre-render-mode",
+      "component": "video",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 79,
+        "text": "| `video` | ⚠️ | Unsupported attributes: `enable-play-in-background`, `pre-render-mode`, `pre-render-size`, `show-casting-button`, `definition.adaptiveBitrate`, `definition.format`, `definition.list.fileSize`. Unsupported events: `bindprerender`. Dynamic nested definition values require manual review. |"
+      }
+    },
+    {
+      "id": "a57b87aeb77bb843aa85",
+      "kind": "css-value",
+      "target": "grid-template-rows",
+      "value": "subgrid",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 255,
+        "text": "| Named lines, `subgrid` | 🚫 | — | Numeric lines; flatten structure |"
+      }
+    },
+    {
+      "id": "a7441e13eb0ebcd939bf",
+      "kind": "css-value",
+      "target": "display",
+      "value": "table*",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 194,
+        "text": "| `display: table*` | 🚫 | No table layout algorithm | Grid (see 4.7) |"
+      }
+    },
+    {
+      "id": "a815eba0f5082f6e09cf",
+      "kind": "css-property",
+      "target": "hyphens",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 347,
+        "text": "| `writing-mode` / `text-orientation` / `unicode-bidi` / `hyphens` / `tab-size` | 🚫 | — | Data-layer handling; `transform` rotation if truly needed |"
+      }
+    },
+    {
+      "id": "a927c3dfe72402405d03",
+      "kind": "css-property",
+      "target": "cursor",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 516,
+        "text": "| `cursor` | 🚫 | Touch platform | State-class feedback |"
+      }
+    },
+    {
+      "id": "a94f2de38f210fca3d2a",
+      "kind": "css-selector",
+      "target": ":enabled",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 370,
+        "text": "| `:checked`, `:disabled`, `:enabled` | 🚫 | Parse but never match | State classes from data (`.disabled`) |"
+      }
+    },
+    {
+      "id": "a954d8d7867d9963b42a",
+      "kind": "css-selector",
+      "target": "[attr|=]",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 365,
+        "text": "| `[attr~='v']`, `[attr|='v']` | 🚫 | Parse but never match for styling | Classes; use `.active` for class-token matching |"
+      }
+    },
+    {
+      "id": "a9a406ac436ddaa08c1e",
+      "kind": "attribute",
+      "target": "enable-progress-gesture",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "aa250dbf24f528262cfc",
+      "kind": "css-property",
+      "target": "writing-mode",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 347,
+        "text": "| `writing-mode` / `text-orientation` / `unicode-bidi` / `hyphens` / `tab-size` | 🚫 | — | Data-layer handling; `transform` rotation if truly needed |"
+      }
+    },
+    {
+      "id": "aa41477bc5851fc7e693",
+      "kind": "attribute",
+      "target": "display-multiple-items",
+      "component": "swiper",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 47,
+        "text": "| `swiper` / `swiper-item` | 🔁 | Unsupported attributes: `display-multiple-items`, `easing-function`. `indicator-color`/`indicator-active-color` only accept `rgb()`/`rgba()` formats. |"
+      }
+    },
+    {
+      "id": "acfe9fef5ab2bbe4abba",
+      "kind": "attribute",
+      "target": "bindlinechange",
+      "component": "textarea",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 61,
+        "text": "| `textarea` | 🔁 | Unsupported attributes: `auto-height`, `disable-default-padding`, `show-confirm-bar`, `placeholder-class`. Unsupported event: `bindlinechange`; `bindkeyboardheightchange.detail.duration` is unavailable. Set explicit height instead of `auto-height`. For both `input` and `textarea`, keyboard dismissal differs from WebView because Lynx defaults to page-tap dismissal, not scroll dismissal. |"
+      }
+    },
+    {
+      "id": "ae773e9cede3b5f0ec94",
+      "kind": "css-property",
+      "target": "resize",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 518,
+        "text": "| `resize` | 🚫 | — | JS-driven sizing |"
+      }
+    },
+    {
+      "id": "af54602b5b391fcfd1a3",
+      "kind": "attribute",
+      "target": "bindprerender",
+      "component": "video",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 79,
+        "text": "| `video` | ⚠️ | Unsupported attributes: `enable-play-in-background`, `pre-render-mode`, `pre-render-size`, `show-casting-button`, `definition.adaptiveBitrate`, `definition.format`, `definition.list.fileSize`. Unsupported events: `bindprerender`. Dynamic nested definition values require manual review. |"
+      }
+    },
+    {
+      "id": "b014fb894e5db4255d66",
+      "kind": "attribute",
+      "target": "signature",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "b1527d665e2a428f2cb9",
+      "kind": "attribute",
+      "target": "disable-default-padding",
+      "component": "textarea",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 61,
+        "text": "| `textarea` | 🔁 | Unsupported attributes: `auto-height`, `disable-default-padding`, `show-confirm-bar`, `placeholder-class`. Unsupported event: `bindlinechange`; `bindkeyboardheightchange.detail.duration` is unavailable. Set explicit height instead of `auto-height`. For both `input` and `textarea`, keyboard dismissal differs from WebView because Lynx defaults to page-tap dismissal, not scroll dismissal. |"
+      }
+    },
+    {
+      "id": "b347eea3a3f8f4e412e9",
+      "kind": "attribute",
+      "target": "bindenterbackground",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "b604d1a5c973bbf5f7a6",
+      "kind": "attribute",
+      "target": "immediate-change",
+      "component": "picker-view",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 64,
+        "text": "| `picker-view` | 🔁 | Unsupported attribute: `immediate-change`. No inline `view`/`text` children — data-driven rendering only. |"
+      }
+    },
+    {
+      "id": "b73893390597135efe1f",
+      "kind": "css-property",
+      "target": "-webkit-line-clamp",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 341,
+        "text": "| `-webkit-line-clamp` / `display: -webkit-box` | 🚫 | Webview-only multi-line clamp | See 4.11 |"
+      }
+    },
+    {
+      "id": "b8a338f9f4879c90bade",
+      "kind": "css-property",
+      "target": "background-attachment",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 491,
+        "text": "| `background-attachment` | 🚫 | No scroll-binding semantics | Drop the slot; keep the rest |"
+      }
+    },
+    {
+      "id": "b8e61837f30084d7683c",
+      "kind": "css-at-rule",
+      "target": "@supports",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 450,
+        "text": "| `@supports` / `@layer` / `@charset` / `@namespace` / `@container` / `@scope` | 🚫 | — | Build-time or runtime branching |"
+      }
+    },
+    {
+      "id": "b9ccd071183d2617932a",
+      "kind": "css-property",
+      "target": "overscroll-behavior",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 521,
+        "text": "| `overscroll-behavior` | 🚫 | — | `scroll-view` `bounces` attribute (see `component_diff.md`) |"
+      }
+    },
+    {
+      "id": "bc30611c736166b87ef3",
+      "kind": "css-property",
+      "target": "grid-area",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 254,
+        "text": "| `grid-area` shorthand | 🚫 | Unsupported | Split into start/end |"
+      }
+    },
+    {
+      "id": "bfd1e5faae7e918f2e74",
+      "kind": "css-value",
+      "target": "white-space",
+      "value": "pre",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 339,
+        "text": "| `white-space: pre / pre-wrap / pre-line / break-spaces` | 🚫 | — | Real line-break nodes or preprocessed text |"
+      }
+    },
+    {
+      "id": "c233a63f4121abf78188",
+      "kind": "attribute",
+      "target": "bindplaybackratelistchange",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "c26ed16315340d9008c9",
+      "kind": "attribute",
+      "target": "conversion-target",
+      "component": "form",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 54,
+        "text": "| `form` | 🔁 | Unsupported attributes: `conversion-target`, `clue-component-id`. For `bindsubmit`/`bindreset` geometry, apply the component event rule above. |"
+      }
+    },
+    {
+      "id": "c77a93b9fab7d18d3590",
+      "kind": "css-at-rule",
+      "target": "@charset",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 450,
+        "text": "| `@supports` / `@layer` / `@charset` / `@namespace` / `@container` / `@scope` | 🚫 | — | Build-time or runtime branching |"
+      }
+    },
+    {
+      "id": "ca0cdaf71990a2cbdd70",
+      "kind": "css-property",
+      "target": "transform-style",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 463,
+        "text": "| `transform-style` | 🚫 | No 3D contexts | Flatten |"
+      }
+    },
+    {
+      "id": "ca3c8d5f808b1ca0e8d7",
+      "kind": "attribute",
+      "target": "bindloadedmetadata",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "cc505f479ef32d4c7697",
+      "kind": "css-value",
+      "target": "flex-basis",
+      "value": "min-content",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 397,
+        "text": "| `width: min-content` / `height: min-content` / `flex-basis: min-content` | 🚫 | Unsupported for intrinsic sizes. In `flex-basis` the value parses as `0px` | `auto` or fixed values |"
+      }
+    },
+    {
+      "id": "cd0baf0c69eb5af50390",
+      "kind": "component",
+      "target": "movable-area",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 48,
+        "text": "| `movable-area` / `movable-view` | 🚫 | Report unsupported draggable behavior; propose gesture/JS alternatives only if requirements allow. |"
+      }
+    },
+    {
+      "id": "cdde5ee6438f1b138573",
+      "kind": "attribute",
+      "target": "show-casting-button",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "ceca3cbc5b8885a3fcfe",
+      "kind": "component",
+      "target": "open-data",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 105,
+        "text": "| `open-data` | 🚫 | Report unsupported platform data display. |"
+      }
+    },
+    {
+      "id": "cf19c020d299098321e8",
+      "kind": "attribute",
+      "target": "definition",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "cf2def8c2568cbfb7d68",
+      "kind": "css-property",
+      "target": "word-spacing",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 344,
+        "text": "| `letter-spacing` / `word-spacing` | ⚠️/🚫 | `letter-spacing` partial, `word-spacing` unsupported | Verify on target or adjust content/layout |"
+      }
+    },
+    {
+      "id": "d07386d8833ea5de3e4a",
+      "kind": "attribute",
+      "target": "show-mute-btn",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "d0be5f435f24240f0dbb",
+      "kind": "css-selector",
+      "target": "/deep/",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 374,
+        "text": "| `::v-deep` / `>>>` / `/deep/` scoped-style escapes | 🚫 | Framework-source syntax, not TTSS | Resolve at framework source (`third_party_framework_diff.md`) |"
+      }
+    },
+    {
+      "id": "d26064ca2675fea99358",
+      "kind": "css-at-rule",
+      "target": "@container",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 450,
+        "text": "| `@supports` / `@layer` / `@charset` / `@namespace` / `@container` / `@scope` | 🚫 | — | Build-time or runtime branching |"
+      }
+    },
+    {
+      "id": "d47ac86310cbdeb7e0fc",
+      "kind": "css-function",
+      "target": "min",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 421,
+        "text": "| `min()` / `max()` / `clamp()` | 🚫 | — | Explicit sizes, `rpx`, or JS classes |"
+      }
+    },
+    {
+      "id": "d746479008a7c3f91e74",
+      "kind": "attribute",
+      "target": "loop",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "db3e77120b812ebff252",
+      "kind": "attribute",
+      "target": "show-progress",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "dc32276977f73050de20",
+      "kind": "css-selector",
+      "target": "::backdrop",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 372,
+        "text": "| `::before`, `::after`, `::first-line`, `::first-letter`, `::marker`, `::backdrop` | 🚫 | Parse but never render | Real nodes (4.8) |"
+      }
+    },
+    {
+      "id": "e28c9acffce21c0b3d38",
+      "kind": "css-property",
+      "target": "scroll-snap-*",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 520,
+        "text": "| `scroll-snap-*` | 🚫 | No CSS snap | `swiper` for carousels/paging |"
+      }
+    },
+    {
+      "id": "e32dde6d1a979429f0ba",
+      "kind": "css-selector",
+      "target": "[attr$=]",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 364,
+        "text": "| `[attr*=]`, `[attr^=]`, `[attr$=]` | 🚫 | Parse but never match for styling | Explicit state classes |"
+      }
+    },
+    {
+      "id": "e3dc5173d7fd5a04b0cb",
+      "kind": "attribute",
+      "target": "bindleavebackground",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "e4bc88d10479b611024d",
+      "kind": "css-value",
+      "target": "display",
+      "value": "-webkit-box",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 341,
+        "text": "| `-webkit-line-clamp` / `display: -webkit-box` | 🚫 | Webview-only multi-line clamp | See 4.11 |"
+      }
+    },
+    {
+      "id": "e574a859823116595ee0",
+      "kind": "attribute",
+      "target": "bindcontroltap",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "e5f331ab3a4feb2ac395",
+      "kind": "attribute",
+      "target": "show-bottom-progress",
+      "component": "video",
+      "supportedSince": "4.28.0",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 78,
+        "text": "| `video` | 🔁 | Below SDK `4.28.0` (Douyin client `40.2.0`): Unsupported attributes: `loop`, `controls`, `vslide-gesture`, `vslide-gesture-in-fullscreen`, `enable-progress-gesture`, `enable-play-gesture`, `enable-play-in-background`, `show-mute-btn`, `show-playback-rate-btn`, `show-screen-lock-button`, `show-casting-button`, `show-progress`, `show-bottom-progress`, `playback-rate-list`, `direction`, `signature`, `definition`, `poster-size`, `duration-limit`, `encrypted-token`, `enable-dark-water-mark`. Unsupported events: `bindwaiting`, `bindloadedmetadata`, `bindcontroltap`, `bindenterbackground`, `bindclosebackground`, `bindleavebackground`, `bindcontrolstoggle`, `bindplaybackratelistchange`. |"
+      }
+    },
+    {
+      "id": "e763f4a186a01339a984",
+      "kind": "css-selector",
+      "target": "::v-deep",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 374,
+        "text": "| `::v-deep` / `>>>` / `/deep/` scoped-style escapes | 🚫 | Framework-source syntax, not TTSS | Resolve at framework source (`third_party_framework_diff.md`) |"
+      }
+    },
+    {
+      "id": "eabf5b4b742f39e7a5d0",
+      "kind": "css-function",
+      "target": "lab",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 399,
+        "text": "| `oklch()` / `lab()` / `color-mix()` and other modern color functions | 🚫 | Absent from the support matrix | Resolve to hex/`rgb()`/`hsl()` before output |"
+      }
+    },
+    {
+      "id": "eac6ac526d1bcbe4e553",
+      "kind": "css-property",
+      "target": "word-wrap",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 342,
+        "text": "| `word-break` / `overflow-wrap` / `word-wrap` | 🚫 | Stripped at encode | Control container width and `white-space` |"
+      }
+    },
+    {
+      "id": "ec39f6c17f15d6e6dacd",
+      "kind": "css-value",
+      "target": "display",
+      "value": "contents",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 196,
+        "text": "| `display: contents` | 🚫 | Box cannot be skipped | Keep the container or flatten manually |"
+      }
+    },
+    {
+      "id": "ed5c1f60a3abfd490d8c",
+      "kind": "attribute",
+      "target": "space",
+      "component": "text",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 20,
+        "text": "| `text` | 🔁 | Unsupported attribute: `space`. `decode` setting is ineffective — HTML entities are always decoded. Behavior: `text` is block-level by default, so sibling `text`s stack vertically; wrap them in a parent `text` to get inline flow. |"
+      }
+    },
+    {
+      "id": "edf0e42a8dc342458c27",
+      "kind": "api",
+      "target": "tt.createCanvasContext",
+      "source": {
+        "path": "references/api_diff.md",
+        "line": 18,
+        "text": "| Canvas V1 APIs (`tt.createCanvasContext`, `canvas-id` based) | 🚫 | Canvas V1 does not exist in Lynx miniapp. | Canvas V2 node + 2D context with the page.json switch (Example 3; `component_diff.md` Canvas). |"
+      }
+    },
+    {
+      "id": "f60d8085292ca2fb9d59",
+      "kind": "css-value",
+      "target": "display",
+      "value": "inline-block",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 191,
+        "text": "| `display: inline-block` | 🚫 | No inline boxes | Flex row + `flex-wrap` (see 4.6) |"
+      }
+    },
+    {
+      "id": "fa06108df1ce93b0b082",
+      "kind": "css-selector",
+      "target": "[attr~=]",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 365,
+        "text": "| `[attr~='v']`, `[attr|='v']` | 🚫 | Parse but never match for styling | Classes; use `.active` for class-token matching |"
+      }
+    },
+    {
+      "id": "fc1e86326aca0c071aab",
+      "kind": "css-property",
+      "target": "unicode-bidi",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 347,
+        "text": "| `writing-mode` / `text-orientation` / `unicode-bidi` / `hyphens` / `tab-size` | 🚫 | — | Data-layer handling; `transform` rotation if truly needed |"
+      }
+    },
+    {
+      "id": "fc3de5f6feb126dbe316",
+      "kind": "attribute",
+      "target": "definition.list.fileSize",
+      "component": "video",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 79,
+        "text": "| `video` | ⚠️ | Unsupported attributes: `enable-play-in-background`, `pre-render-mode`, `pre-render-size`, `show-casting-button`, `definition.adaptiveBitrate`, `definition.format`, `definition.list.fileSize`. Unsupported events: `bindprerender`. Dynamic nested definition values require manual review. |"
+      }
+    },
+    {
+      "id": "fc5cfda72242cf004c82",
+      "kind": "css-value",
+      "target": "white-space",
+      "value": "pre-line",
+      "source": {
+        "path": "references/css_diff.md",
+        "line": 339,
+        "text": "| `white-space: pre / pre-wrap / pre-line / break-spaces` | 🚫 | — | Real line-break nodes or preprocessed text |"
+      }
+    },
+    {
+      "id": "fc79e85d55c19ee41fe5",
+      "kind": "attribute",
+      "target": "refresher-threshold",
+      "component": "scroll-view",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 46,
+        "text": "| `scroll-view` | 🔁 | Unsupported attributes: `enhanced`, `refresher-threshold`. Behavior: `bounces` works directly (no enhanced mode needed); class-selector based node selection unsupported. Page-level scrolling: root `scroll-view` with `height: 100%` (generation-constraints.md#page-scrolling). Horizontal scrolling: wrap all content in one direct child `view` track laid out as a Flex row with an explicit total width — see `css_diff.md` §4.2; avoid extra wrappers between `scroll-view` and the track. High-performance list mode is available through `type=\"list\"` plus direct `list-item` children; see [High-Performance List Mode](#high-performance-list-mode). |"
+      }
+    },
+    {
+      "id": "fde382d76d6356aea32d",
+      "kind": "attribute",
+      "target": "show-confirm-bar",
+      "component": "textarea",
+      "source": {
+        "path": "references/component_diff.md",
+        "line": 61,
+        "text": "| `textarea` | 🔁 | Unsupported attributes: `auto-height`, `disable-default-padding`, `show-confirm-bar`, `placeholder-class`. Unsupported event: `bindlinechange`; `bindkeyboardheightchange.detail.duration` is unavailable. Set explicit height instead of `auto-height`. For both `input` and `textarea`, keyboard dismissal differs from WebView because Lynx defaults to page-tap dismissal, not scroll dismissal. |"
+      }
+    }
+  ],
+  "manualReview": [
+    "references/css_diff.md:344: letter-spacing is conditional, not globally prohibited",
+    "references/css_diff.md:393: CSS unit cm requires declaration-value review",
+    "references/css_diff.md:393: CSS unit mm requires declaration-value review",
+    "references/css_diff.md:393: CSS unit in requires declaration-value review",
+    "references/css_diff.md:393: CSS unit pt requires declaration-value review",
+    "references/css_diff.md:393: CSS unit pc requires declaration-value review",
+    "references/css_diff.md:394: CSS unit ch requires declaration-value review",
+    "references/css_diff.md:394: CSS unit ex requires declaration-value review",
+    "references/css_diff.md:420: other `env()` requires argument-sensitive review",
+    "references/css_diff.md:424: `steps(n)` without direction requires argument-sensitive review",
+    "Conditional support, target versions, CSS values/selectors not represented by these rules, and semantic fallback equivalence.",
+    "Dynamic API access, aliasing, reachable third-party runtime behavior, and environment-sensitive interactions.",
+    "The native precheck scanner collects bounded lexical observations; it is not a compatibility verdict."
+  ]
+}

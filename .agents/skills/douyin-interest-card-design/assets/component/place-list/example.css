@@ -1,0 +1,232 @@
+.recipe-text { color: var(--text-primary); font-size: 14px; line-height: 20px; }
+
+.entity-list {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  margin-top: 2.2vh;
+  gap: 2.2vh;
+  min-height: 0;
+}
+
+.place-list {
+  gap: 3.67vh;
+}
+
+.place-card {
+  display: flex;
+  min-height: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3.2vw;
+  overflow: hidden;
+}
+
+.place-cover {
+  display: block;
+  width: 18.7vw;
+  height: 18.7vw;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.place-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.place-title-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 1.4vw;
+}
+
+.place-title-row .place-name {
+  margin: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.place-score-tag {
+  display: flex;
+  height: 16px;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0 1.1vw;
+  border-radius: 3px;
+  color: #ffb33d;
+  background: rgba(255, 179, 61, 0.14);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.place-score-label {
+  color: #ffb33d;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1; }
+
+.place-tag-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  margin-top: 0.8vh;
+  gap: 1.4vw;
+  overflow: hidden;
+}
+
+.place-review-tag {
+  display: flex;
+  min-width: 0;
+  height: 16px;
+  flex: 0 1 auto;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 1.1vw;
+  border-radius: 3px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.place-review-tag-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+  flex: 1 1 auto; }
+
+.place-fields-3 .place-tag-row {
+  gap: 0.8vw;
+}
+
+.place-fields-3 .place-review-tag,
+.place-fields-3 .place-score-tag {
+  padding: 0 0.8vw;
+}
+
+.place-meta {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  margin-top: 0.8vh;
+  gap: 1.5vw;
+  overflow: hidden;
+}
+
+.place-distance {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5vw;
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 10.966px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.place-distance-icon {
+  width: 3.21vh;
+  height: 3.21vh;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+
+.place-distance .place-distance-value {
+  font-style: normal;
+}
+
+.place-distance-inline {
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 10.966px;
+  font-weight: 400;
+  line-height: 14.352px;
+  margin-right: 1.5vw;
+  white-space: nowrap;
+}
+
+.place-distance-inline .place-distance-icon {
+  margin-right: 0.5vw;
+  vertical-align: -0.45vh;
+}
+
+.place-distance-inline .place-distance-value {
+  font-style: normal;
+}
+
+.place-meta .place-address {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.54);
+  font-size: 10.966px;
+  font-weight: 400;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.place-fields-2 .place-meta {
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 0.92vh;
+}
+
+.place-fields-1 .place-meta {
+  display: block;
+}
+
+.place-fields-1 .place-meta .place-address,
+.place-fields-2 .place-meta .place-address {
+  max-height: none;
+}
+
+.place-fields-2 .place-address-line {
+  display: block;
+  overflow: hidden;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.place-fields-2 .place-address-line-first {
+  flex: 1 1 0;
+}
+
+.place-fields-2 .place-address-line-second {
+  flex: 0 0 100%;
+}
+
+.place-fields-1 .place-address-wrap {
+  display: block;
+  max-height: 7.8vh;
+  overflow: hidden;
+  line-height: 14.352px;
+  white-space: normal;
+}

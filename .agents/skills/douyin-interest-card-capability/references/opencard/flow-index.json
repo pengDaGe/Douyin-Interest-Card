@@ -1,0 +1,44 @@
+{
+  "flows": [
+    {
+      "id": "opencard-location-map",
+      "name_zh": "创中 OpenCard 获取当前位置并展示地图",
+      "summary_zh": "通过当前兴趣卡实例获取定位，并把同一组坐标传给 OpenCard Map。",
+      "search_terms_zh": ["兴趣卡定位", "当前位置", "地图", "getLocation", "useCardTaro", "createMapContext"],
+      "capability_ids": ["tt.getLocation", "map"],
+      "optional_capability_ids": ["tt.createMapContext"],
+      "trigger": null,
+      "detail": "recipes/location-map.md"
+    },
+    {
+      "id": "opencard-search-video-navigation",
+      "name_zh": "创中 OpenCard 搜索视频并打开播放页",
+      "summary_zh": "服务端搜索抖音视频，解析有效视频 ID，再由兴趣卡 Button 打开播放页。",
+      "search_terms_zh": ["兴趣卡搜索视频", "打开抖音视频", "item_id", "navigateToVideoView", "dataVideoType raw"],
+      "capability_ids": ["searchVideo", "button"],
+      "optional_capability_ids": [],
+      "trigger": null,
+      "detail": "recipes/search-video-navigation.md"
+    },
+    {
+      "id": "opencard-channel-video-control",
+      "name_zh": "OpenCard ChannelVideo 预加载与控制",
+      "summary_zh": "按成对的视频 ID 类型渲染 ChannelVideo，并用相同 id 创建上下文控制播放。",
+      "search_terms_zh": ["ChannelVideo", "预加载抖音视频", "播放控制", "createChannelVideoContext", "itemIdType"],
+      "capability_ids": ["channel-video", "tt.createChannelVideoContext"],
+      "optional_capability_ids": ["tt.preloadChannelVideo"],
+      "trigger": null,
+      "detail": "recipes/channel-video-control.md"
+    },
+    {
+      "id": "opencard-canvas-init",
+      "name_zh": "创中 OpenCard Canvas 节点初始化",
+      "summary_zh": "兴趣卡 Canvas 挂载后通过卡片运行时查询节点与尺寸，再初始化绘制。",
+      "search_terms_zh": ["兴趣卡 Canvas", "画布初始化", "获取节点", "useCardTaro", "createSelectorQuery"],
+      "capability_ids": ["canvas", "tt.createSelectorQuery"],
+      "optional_capability_ids": [],
+      "trigger": null,
+      "detail": "recipes/canvas-init.md"
+    }
+  ]
+}

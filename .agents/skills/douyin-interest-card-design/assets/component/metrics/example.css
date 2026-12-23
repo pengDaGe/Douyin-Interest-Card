@@ -1,0 +1,176 @@
+.recipe-text { color: var(--text-primary); font-size: 14px; line-height: 20px; }
+
+.metrics-stage {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.metrics-main {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  width: 100%;
+}
+
+.metrics-with-trend {
+  align-items: flex-end;
+}
+
+.metrics-label {
+  flex: 0 0 20vw;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.metrics-primary {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.metrics-chip {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 4.6vh;
+  padding: 0 1.6vw;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.metrics-chip-label {
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 16px;
+  white-space: nowrap; }
+
+.metrics-value-row,
+.metrics-small-row {
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+}
+
+.metrics-value-row {
+  margin-top: 2.2vh;
+}
+
+.metrics-value {
+  color: #fff;
+  font-size: 33px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 38px;
+  white-space: nowrap;
+}
+
+.metrics-unit {
+  flex: 0 0 auto;
+  margin: 0 0 0.5vh 1vw;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.metrics-delta,
+.metrics-small-row .metrics-item-unit {
+  flex: 0 0 auto;
+  color: #ff2e68;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.metrics-delta {
+  margin: 0 0 0.5vh 1.4vw;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.metrics-chart {
+  display: block;
+  width: 28.5vw;
+  height: 14.8vh;
+  flex: 0 0 auto;
+  margin-bottom: 0;
+  margin-left: 3.67vh;
+  overflow: visible;
+}
+
+.metrics-multi {
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.metrics-multi .metrics-label {
+  flex: 0 0 auto;
+  margin-bottom: 3.4vh;
+}
+
+.metrics-grid {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4vh 1.4vw;
+  overflow: visible;
+}
+
+.metrics-small {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.metrics-small .metrics-item-label {
+  margin: 0 0 1.7vh;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metrics-small-row .metrics-item-value {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.metrics-small-row .metrics-item-unit {
+  margin: 0 0 0.4vh 0.4vw;
+  font-size: 10px;
+  line-height: 14px;
+}

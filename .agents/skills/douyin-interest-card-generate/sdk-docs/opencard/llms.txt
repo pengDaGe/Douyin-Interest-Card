@@ -1,0 +1,23 @@
+# @open-dy/vibecoding-sdk-opencard
+
+> API documentation for @open-dy/vibecoding-sdk-opencard, covering runtime APIs, build configuration and component contracts.
+
+Start with the SDK overview, then follow the relevant API or module link. Import paths and types are documented on the linked pages.
+
+## Documentation
+
+- [SDK overview](./sdk-api.md): Complete public entry points and documentation directory.
+- [API manifest](./sdk-api.json): Machine-readable signatures, parameters, return values and usage constraints.
+
+## APIs
+
+- [createOpenCardClient](./sdk-api/runtime/opencard/createOpenCardClient.md): 创建 OpenCard 项目网络入口。每个方法的第一个参数都是当前 openCardTaro 实例， SDK 会按实例缓存底层 client，模板无需逐个转发 client 暴露的方法。 Import: `@open-dy/vibecoding-sdk-opencard/runtime/opencard`.
+- [CreateOpenCardClientOptions](./sdk-api/runtime/opencard/CreateOpenCardClientOptions.md): OpenCard 网络工厂配置；字段继承 OpenCardRuntimeOptions。 Import: `@open-dy/vibecoding-sdk-opencard/runtime/opencard`.
+- [OpenCardRuntimeOptions](./sdk-api/runtime/opencard/OpenCardRuntimeOptions.md): 描述 OpenCard 网络的渠道配置；封闭域标识由构建阶段注入。 Import: `@open-dy/vibecoding-sdk-opencard/runtime/opencard`.
+- [navigateToMiniProgram](./sdk-api/runtime/opencard/navigateToMiniProgram.md): Navigate to a mini program with envVersion resolved from the Card runtime. Callers must not provide envVersion; this wrapper always owns that value. Import: `@open-dy/vibecoding-sdk-opencard/runtime/opencard`.
+- [NavigateToMiniProgramWithoutEnvVersion](./sdk-api/runtime/opencard/NavigateToMiniProgramWithoutEnvVersion.md): 小程序跳转配置；类型始终跟随 OpenCard Taro 的官方参数， 但由 SDK 根据当前卡片环境统一设置 envVersion。 Import: `@open-dy/vibecoding-sdk-opencard/runtime/opencard`.
+- [OPEN_CARD_LANDING_PAGE_STATE_TTL_MS](./sdk-api/runtime/opencard/OPEN_CARD_LANDING_PAGE_STATE_TTL_MS.md): Feed 卡到同一 OpenCard 落地页的状态有效期，默认 30 分钟。 Import: `@open-dy/vibecoding-sdk-opencard/runtime/opencard`.
+- [navigateToMiniProgramWithOpenCardPageState](./sdk-api/runtime/opencard/navigateToMiniProgramWithOpenCardPageState.md): 在当前 OpenCard 的共享数据中写入有版本和时效的落地页状态，并在写入成功后跳转。 Import: `@open-dy/vibecoding-sdk-opencard/runtime/opencard`.
+- [getOpenCardLandingPageState](./sdk-api/runtime/opencard/getOpenCardLandingPageState.md): 从当前 OpenCard 实例读取并消费 Feed 卡交接的落地页状态；缺失、版本不匹配或超过默认有效期时返回 undefined。 Import: `@open-dy/vibecoding-sdk-opencard/runtime/opencard`.
+- [CreateOpenCardTaroConfigOptions](./sdk-api/build/opencard/CreateOpenCardTaroConfigOptions.md): 创建 OpenCard Taro 配置的选项。 Import: `@open-dy/vibecoding-sdk-opencard/build/opencard`.
+- [createOpenCardTaroConfig](./sdk-api/build/opencard/createOpenCardTaroConfig.md): 创建 OpenCard 的 Taro/Vite 构建配置。 Import: `@open-dy/vibecoding-sdk-opencard/build/opencard`.

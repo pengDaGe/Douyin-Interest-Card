@@ -1,0 +1,82 @@
+{
+  "schema": "lynx-consumer-bundle.v1",
+  "consumer": "ai-workshop",
+  "profileVersion": "1.1.0",
+  "source": {
+    "revision": "46e82e01ab1515c9e5c82a85006dda464d1a2333",
+    "state": "committed",
+    "profileSha256": "3701f9845290da71267030dc989982d20ddb1cf973f356a9a253a494858915a1"
+  },
+  "entry": "references/workshop-generation.md",
+  "requiredAdapters": [
+    "design",
+    "page-selection",
+    "build",
+    "verify",
+    "preview",
+    "delivery"
+  ],
+  "files": [
+    {
+      "path": "capability-rules.json",
+      "sha256": "a22dc35907e2fb487dda32200fd397907dcf0609bcb4e1e04d78937c2ef0afe3"
+    },
+    {
+      "path": "references/api_diff.md",
+      "sha256": "09635e32191f54ce2a962a6ca683a94ba3df16f040a0af0e92f82dea672973ac"
+    },
+    {
+      "path": "references/compatibility-model.md",
+      "sha256": "b7d17d47c9e6465434c59263570b2a1a2a92b43b7d652d49ae9ffa901e7134d3"
+    },
+    {
+      "path": "references/component_diff.md",
+      "sha256": "77b9d7210fd87765a5b51f8f54451770554c973b36d463f5619594d67663072e"
+    },
+    {
+      "path": "references/css_diff.md",
+      "sha256": "2a56f3b56c4f0cb474ebcc990eea7c83f8964c9ed4fa0adfad478325e32fba39"
+    },
+    {
+      "path": "references/css_support/layout.md",
+      "sha256": "f95f693877958134092d9613bfc6a2f3470f1025bc441fc52bf87981faa78ac7"
+    },
+    {
+      "path": "references/css_support/properties.md",
+      "sha256": "e2701568b6d921a5efa3de5473e82b451c532c5d26f9a1d38eb85165fcefda5e"
+    },
+    {
+      "path": "references/css_support/selectors.md",
+      "sha256": "956bc5263ae8c3254f3d1676941e2b8ec16dc291032d97074b8180752cfc05ad"
+    },
+    {
+      "path": "references/framework_diff.md",
+      "sha256": "d97c547a5a50757708f14f643b33173eca027d50eef0618e229b9f0665fe81d7"
+    },
+    {
+      "path": "references/generation-constraints.md",
+      "sha256": "edb0313b31ce2849482167eb21bd289a3ce973fae88ccb2aad44cd4c4d571c13"
+    },
+    {
+      "path": "references/interaction_failure_diagnosis.md",
+      "sha256": "ae62195752e54426fe1c2f6f94f79065e0ad47b482bd150c61daf9395d369f59"
+    },
+    {
+      "path": "references/third_party_framework_diff.md",
+      "sha256": "d6be8f6ee3ab8eb602a6ef9bcf7b0e3971137824cedb5f10e50f275be3e842ca"
+    },
+    {
+      "path": "references/verification-evidence.md",
+      "sha256": "f57ef95b6a649ad31fc67abc430782751f3501efbb755eb5c1cddb703c25b0ba"
+    },
+    {
+      "path": "references/workshop-generation.md",
+      "sha256": "303e615a73977b809cb4c33367d46e39736e2f1698a02f320a54af352db63a16"
+    },
+    {
+      "path": "scripts/precheck_scan.mjs",
+      "sha256": "4647269a75782627baa69e5ecd78f7bc9c4db71607de8eb6328f37c9d42afabb"
+    }
+  ],
+  "coreSha256": "4054bddbefe625962d4c38f63b85b61c62aedcc9263055b636a5d5ecea028d7a"
+}

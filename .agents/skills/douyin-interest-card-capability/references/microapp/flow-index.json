@@ -1,0 +1,123 @@
+{
+  "flows": [
+    {
+      "id": "microapp-location-map",
+      "name_zh": "兴趣卡落地页获取当前位置并展示地图",
+      "summary_zh": "创中兴趣卡落地页获取当前位置，在 Map 中显示标记，并处理定位失败。",
+      "search_terms_zh": ["当前位置", "获取经纬度", "地图标记", "定位失败"],
+      "capability_ids": ["tt.getLocation", "map"],
+      "optional_capability_ids": ["tt.createMapContext"],
+      "trigger": null,
+      "detail": "recipes/location-map.md"
+    },
+    {
+      "id": "microapp-user-openapi-auth",
+      "name_zh": "兴趣卡落地页用户授权并调用用户态 OpenAPI",
+      "summary_zh": "创中兴趣卡落地页调起抖音授权，服务端换取并保存用户 token，再调用命中的用户态 OpenAPI。",
+      "search_terms_zh": ["用户数据授权", "用户态 OpenAPI", "隐私协议", "服务端缺少应用凭证配置", "APP_ID", "APP_ID_SECRET", "access_token"],
+      "capability_ids": ["tt.showDouyinOpenAuth"],
+      "optional_capability_ids": [],
+      "trigger": {"capability_type": "openapi", "authorization_entry": "tt.showDouyinOpenAuth", "miniapp_auth_supported": true},
+      "detail": "recipes/user-openapi-auth.md"
+    },
+    {
+      "id": "microapp-facial-recognition",
+      "name_zh": "兴趣卡落地页实名认证活体检测",
+      "summary_zh": "服务端申请 ticket，兴趣卡落地页调起活体检测，再由服务端查询认证结果。",
+      "search_terms_zh": ["实名认证", "活体检测", "人脸认证", "get_ticket", "get_res", "verifyResult"],
+      "capability_ids": ["tt.startFacialRecognitionVerify"],
+      "optional_capability_ids": [],
+      "trigger": null,
+      "detail": "recipes/facial-recognition.md"
+    },
+    {
+      "id": "microapp-scene-activity",
+      "name_zh": "兴趣卡落地页侧边栏复访营销活动",
+      "summary_zh": "创建活动上下文，按落地页进入场景执行绑定跳转或福利领取。",
+      "search_terms_zh": ["复访营销", "侧边栏活动", "checkScene", "bind", "jump", "receive", "welfareId"],
+      "capability_ids": ["tt.createSceneActivityContext"],
+      "optional_capability_ids": [],
+      "trigger": null,
+      "detail": "recipes/scene-activity.md"
+    },
+    {
+      "id": "microapp-sidebar-navigation",
+      "name_zh": "兴趣卡落地页查询侧边栏活动并跳转",
+      "summary_zh": "查询生效的侧边栏活动，判空后从落地页跳转到对应侧边栏入口。",
+      "search_terms_zh": ["侧边栏跳转", "活动列表", "activityList", "sidebar", "navigateToScene"],
+      "capability_ids": ["tt.getSidebarActivity", "tt.navigateToScene"],
+      "optional_capability_ids": [],
+      "trigger": null,
+      "detail": "recipes/sidebar-navigation.md"
+    },
+    {
+      "id": "microapp-video-prerender",
+      "name_zh": "兴趣卡落地页视频预渲染流水线",
+      "summary_zh": "预渲染待播放视频，创建 Video 消费结果，再预渲染下一条。",
+      "search_terms_zh": ["视频预渲染", "首帧优化", "预加载视频", "连续播放", "prerenderVideo"],
+      "capability_ids": ["tt.prerenderVideo", "video"],
+      "optional_capability_ids": [],
+      "trigger": null,
+      "detail": "recipes/video-prerender.md"
+    },
+    {
+      "id": "microapp-search-video-navigation",
+      "name_zh": "兴趣卡落地页搜索视频并打开播放页",
+      "summary_zh": "服务端搜索抖音视频，解析有效视频 ID，再由落地页 Button 打开播放页。",
+      "search_terms_zh": ["搜索视频", "打开抖音视频", "item_id", "navigateToVideoView", "dataVideoType", "share"],
+      "capability_ids": ["searchVideo", "button-navigateToVideoView"],
+      "optional_capability_ids": [],
+      "trigger": null,
+      "detail": "recipes/search-video-navigation.md"
+    },
+    {
+      "id": "microapp-canvas-init",
+      "name_zh": "兴趣卡落地页 Canvas 节点初始化",
+      "summary_zh": "Canvas 挂载后查询节点、逻辑尺寸和显示区域，再初始化绘制。",
+      "search_terms_zh": ["Canvas 初始化", "获取 canvas node", "画布尺寸", "触摸坐标", "selectorQuery"],
+      "capability_ids": ["canvas", "tt.createSelectorQuery", "tt.NodesRef.fields", "tt.NodesRef.boundingClientRect", "tt.SelectorQuery.exec"],
+      "optional_capability_ids": [],
+      "trigger": null,
+      "detail": "recipes/canvas-init.md"
+    },
+    {
+      "id": "microapp-image-recognition",
+      "name_zh": "兴趣卡落地页图片识别",
+      "summary_zh": "落地页选图并按需压缩、读取，通过业务服务端调用多模态模型完成识别。",
+      "search_terms_zh": ["图片识别", "选择图片", "图片压缩", "读取 base64", "多模态模型", "识图"],
+      "capability_ids": ["tt.chooseImage", "tt.getFileSystemManager", "tt.FileSystemManager.readFile", "tt.request"],
+      "optional_capability_ids": ["tt.compressImage"],
+      "trigger": null,
+      "detail": "recipes/image-recognition.md"
+    },
+    {
+      "id": "microapp-canvas-save-image",
+      "name_zh": "生成纪念卡、海报、长图并保存到相册",
+      "summary_zh": "将 Canvas V2 绘制结果导出为 PNG 文件并保存到系统相册，包含授权处理、失败重试和结果验证。",
+      "search_terms_zh": [
+        "保存纪念卡",
+        "保存图片",
+        "海报",
+        "长图",
+        "保存本机",
+        "Canvas V2 导出"
+      ],
+      "capability_ids": [
+        "canvas",
+        "tt.createSelectorQuery",
+        "tt.getFileSystemManager",
+        "tt.FileSystemManager.writeFile",
+        "tt.FileSystemManager.readFile",
+        "tt.FileSystemManager.unlink",
+        "tt.onNeedPrivacyAuthorization",
+        "tt.saveImageToPhotosAlbum"
+      ],
+      "optional_capability_ids": [
+        "tt.saveFile",
+        "tt.downloadFile"
+      ],
+      "trigger": null,
+      "detail": "recipes/canvas-save-image.md"
+    }
+  ]
+}

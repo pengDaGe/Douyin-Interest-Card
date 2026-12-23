@@ -1,0 +1,25 @@
+{
+  "AppID": "ttab10ddad3564f49e01",
+  "CardAppID": "tt8b1afda7156ed49622",
+  "PlanName": "兴趣推荐 - 箭头十二关挑战",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7722321921304103743_ext/b16d73410fdc.png",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7722321921304103743_ext/263184c1c1de.mp3",
+  "Button": "继续挑战",
+  "RecommendReasonPrefix": "箭头",
+  "RecommendReasonSuffix": "十二关",
+  "BgmConfig": {
+    "auto_play": true,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  },
+  "PrimaryColor": "#031126",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://m.zjbyte.net/share/douyin/?token=QkMxMENFRTBDREJBNzZqdmwzdmhx&share_channel=copy"
+    }
+  ]
+}
