@@ -7,10 +7,61 @@
   box-sizing: border-box;
 }
 
+.action-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 0 16px;
+}
+
+.action-btn,
+.action-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 40px;
+  margin: 0 6px;
+  padding: 0;
+  border-radius: 20px;
+  background: #E8C47A;
+  box-shadow: 0 0 0 2px #FFE7A8;
+}
+
+.action-share,
+.action-share button {
+  line-height: 40px;
+  border: none;
+  background: #E8C47A;
+  color: #1A140C;
+}
+
+.action-btn-text {
+  color: #1A140C;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.action-btn-text-strong {
+  color: #1A140C;
+}
+
+.action-hint {
+  display: block;
+  margin-top: 8px;
+  padding: 4px 16px;
+  color: #FFE7A8;
+  line-height: 20px;
+  text-align: center;
+  background: rgba(6, 10, 18, 0.72);
+}
+
 .scene-floor {
   width: 100%;
   flex: 1;
-  min-height: 280px;
+  min-height: 220px;
   margin-top: 8px;
   background-image: url(https://lf-aihub.douyinpic.com/obj/developer/card_7722321921304103743_ext/b16d73410fdc.png);
   background-size: 180% auto;
@@ -34,12 +85,17 @@
   align-items: center;
   justify-content: space-between;
   margin-top: 12px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  border-radius: 16px;
+  background: rgba(6, 10, 18, 0.72);
 }
 
 .game-level,
 .game-remain {
-  color: #F6E7C1;
+  color: #FFE7A8;
   line-height: 26px;
+  font-weight: 700;
 }
 
 .star-row {

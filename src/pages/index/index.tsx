@@ -1,10 +1,33 @@
 import { View, Text } from '@tarojs/components'
-import { useRouter } from '@tarojs/taro'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Button } from '@open-dy/vibecoding-sdk-taro/ui/button'
+import Taro, { useRouter, useShareAppMessage } from '@tarojs/taro'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CustomNavSpace } from '@/components/custom-nav-space'
 import { canExit, type ArrowItem, type LevelDef } from '@/game/engine'
 import levels from '@/game/levels.json'
 import './index.css'
+
+type FollowStateChangedCallback = (event: { followed: boolean }) => void
+
+declare const tt: {
+  followInterestCardAuthor?: (options?: {
+    success?: (result: { errMsg: string; followed: boolean }) => void
+    fail?: (error: { errMsg: string; errNo: number }) => void
+    complete?: () => void
+  }) => void
+  onInterestCardAuthorFollowStateChanged?: (callback: FollowStateChangedCallback) => void
+  offInterestCardAuthorFollowStateChanged?: (callback: FollowStateChangedCallback) => void
+} | undefined
+
+type FavoriteRuntime = typeof Taro & {
+  showFavoriteGuide?: (options: {
+    type?: string
+    content?: string
+    position?: string
+    success?: (result: unknown) => void
+    fail?: (error: { errMsg?: string; errNo?: number }) => void
+  }) => void
+}
 
 const ALL_LEVELS = levels as LevelDef[]
 const DIR_CLASS = ['arrow-up', 'arrow-right', 'arrow-down', 'arrow-left']
@@ -31,6 +54,10 @@ export default function Index() {
   const [shakeId, setShakeId] = useState('')
   const [missId, setMissId] = useState('')
   const [phase, setPhase] = useState<'play' | 'win' | 'fail' | 'done'>('play')
+  const [followed, setFollowed] = useState(false)
+  const [followHidden, setFollowHidden] = useState(false)
+  const [actionHint, setActionHint] = useState('')
+  const followPendingRef = useRef(false)
 
   useEffect(() => {
     setLevelNo(startLevel)
@@ -54,6 +81,104 @@ export default function Index() {
       if (timerRef.current) clearTimeout(timerRef.current)
     }
   }, [])
+
+  const onFollowStateChanged = useCallback<FollowStateChangedCallback>((event) => {
+    console.log('followStateChanged', event.followed)
+    setFollowed(event.followed)
+    setActionHint(event.followed ? '已关注作者' : '已取消关注')
+  }, [])
+
+  useEffect(() => {
+    if (followHidden) return
+    const ttRuntime = typeof tt === 'undefined' ? undefined : tt
+    if (
+      !Taro.canIUse?.('onInterestCardAuthorFollowStateChanged') ||
+      !Taro.canIUse?.('offInterestCardAuthorFollowStateChanged') ||
+      typeof ttRuntime?.onInterestCardAuthorFollowStateChanged !== 'function' ||
+      typeof ttRuntime.offInterestCardAuthorFollowStateChanged !== 'function'
+    ) return
+    ttRuntime.onInterestCardAuthorFollowStateChanged(onFollowStateChanged)
+    return () => ttRuntime.offInterestCardAuthorFollowStateChanged?.(onFollowStateChanged)
+  }, [followHidden, onFollowStateChanged])
+
+  useShareAppMessage(({ from }) => from === 'button' ? {
+    title: '箭头挑战',
+    targetType: 2,
+    path: '/pages/index/index',
+    success: () => {
+      console.log('分享成功')
+      setActionHint('分享已完成')
+    },
+    fail: (error) => {
+      console.error('分享失败', error)
+      setActionHint('分享没有完成，请再试一次')
+    },
+  } : {})
+
+  const onFollowAuthor = () => {
+    const ttRuntime = typeof tt === 'undefined' ? undefined : tt
+    if (followPendingRef.current) return
+    if (
+      !Taro.canIUse?.('followInterestCardAuthor') ||
+      typeof ttRuntime?.followInterestCardAuthor !== 'function'
+    ) {
+      setActionHint('请升级抖音至 41.6.0 或以上版本后使用关注功能')
+      return
+    }
+    followPendingRef.current = true
+    ttRuntime.followInterestCardAuthor({
+      success: ({ followed: alreadyFollowed }) => {
+        console.log('followed', alreadyFollowed)
+        setFollowed(true)
+        setActionHint(alreadyFollowed ? '你已关注作者' : '已关注作者')
+      },
+      fail: (error) => {
+        console.error('followInterestCardAuthor', error)
+        if (error.errNo === 10301) {
+          setFollowHidden(true)
+          setActionHint('当前无法使用关注功能')
+          return
+        }
+        if (error.errNo === 10502) {
+          setActionHint('已取消本次关注')
+          return
+        }
+        if (error.errNo === 21106) {
+          setActionHint('不能关注自己')
+          return
+        }
+        setActionHint('关注没有完成，请再试一次')
+      },
+      complete: () => {
+        followPendingRef.current = false
+      },
+    })
+  }
+
+  const onFavorite = () => {
+    const taroRuntime = Taro as FavoriteRuntime
+    if (typeof taroRuntime.showFavoriteGuide !== 'function') {
+      setActionHint('当前无法使用收藏功能')
+      return
+    }
+    taroRuntime.showFavoriteGuide({
+      type: 'bar',
+      content: '收藏箭头挑战',
+      position: 'bottom',
+      success: (result) => {
+        console.log('showFavoriteGuide', result)
+        setActionHint('请点添加，完成收藏')
+      },
+      fail: (error) => {
+        console.error('showFavoriteGuide', error)
+        if (error.errNo === 106406) {
+          setActionHint('已经收藏过了')
+          return
+        }
+        setActionHint('收藏没有完成，请再试一次')
+      },
+    })
+  }
 
   const loadLevel = (next: number) => {
     if (timerRef.current) clearTimeout(timerRef.current)
@@ -157,7 +282,7 @@ export default function Index() {
             )
           })}
         </View>
-        <Text className="game-remain text-xl">箭头 {arrows.length}</Text>
+        <Text className="game-remain text-xl">剩余 {arrows.length}</Text>
       </View>
 
       <View className="game-board-wrap" style={{ width: '343px', height: '343px', marginTop: '18px', marginLeft: '16px' }}>
@@ -229,6 +354,26 @@ export default function Index() {
           </View>
         ) : null}
       </View>
+      <View className="action-row">
+        {followHidden ? null : (
+          <View className="action-btn" onClick={onFollowAuthor}>
+            <Text className="action-btn-text text-sm">{followed ? '已关注' : '关注作者'}</Text>
+          </View>
+        )}
+        <Button
+          className="action-share h-10 w-[104px] rounded-full border-0 bg-[#E8C47A] text-[#1A140C]"
+          variant="outline"
+          size="lg"
+          openType="share"
+          hideBorder
+        >
+          <Text className="action-btn-text action-btn-text-strong text-sm">分享</Text>
+        </Button>
+        <View className="action-btn" onClick={onFavorite}>
+          <Text className="action-btn-text text-sm">收藏</Text>
+        </View>
+      </View>
+      {actionHint ? <Text className="action-hint text-sm">{actionHint}</Text> : null}
       <View className="scene-floor flex-1">
         <View className="scene-floor-fade" />
       </View>
